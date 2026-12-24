@@ -1,0 +1,20 @@
+{
+  "name": "freshlyhub-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FreshlyHub 2.0 quick-commerce monorepo (Web Storefront, Web App, and Native Android/iOS Mobile App)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build:web": "npm run build --workspace=apps/web",
+    "dev:mobile": "npm run start --workspace=apps/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
