@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" role="img" aria-label="FreshlyHub 2.0 Editorial Splash Screen">
+  <defs>
+    <clipPath id="fh-splash-pin-clip">
+      <path d="M24 43.2C24 43.2 8.5 31.4 8.5 19.6C8.5 11.4 15.1 5.6 24.4 5.6C29.6 5.6 34.4 5.2 38.6 4.6C39.2 4.5 39.7 5.0 39.6 5.6C39.0 9.9 39.5 14.4 39.5 19.6C39.5 31.4 24 43.2 24 43.2Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1080" height="1920" fill="#F7F6F0"/>
+  <!-- Editorial horizon botanical shapes -->
+  <path d="M0 1440C260 1320 510 1480 790 1360C920 1304 1010 1280 1080 1265V1920H0V1440Z" fill="#EFECE3"/>
+  <path d="M0 1620C280 1510 560 1660 1080 1500V1920H0V1620Z" fill="#E3ECE6"/>
+  <!-- Minimalist leaf arc motif at upper corner -->
+  <path d="M880 -20C960 120 1020 260 1120 340L1120 -20H880Z" fill="#EFECE3"/>
+  <path d="M950 180C900 130 855 80 830 20C890 45 940 90 990 140C975 155 965 168 950 180Z" fill="#2D8A56" opacity="0.22"/>
+  <!-- Hairline outer editorial frame -->
+  <rect x="64" y="64" width="952" height="1792" rx="28" stroke="#E3DFD3" stroke-width="2"/>
+  <!-- Center Brand Emblem -->
+  <g transform="translate(396, 700) scale(6)" clip-path="url(#fh-splash-pin-clip)">
+    <path d="M24 43.2C24 43.2 8.5 31.4 8.5 19.6C8.5 11.4 15.1 5.6 24.4 5.6C29.6 5.6 34.4 5.2 38.6 4.6C39.2 4.5 39.7 5.0 39.6 5.6C39.0 9.9 39.5 14.4 39.5 19.6C39.5 31.4 24 43.2 24 43.2Z" fill="#0B4631"/>
+    <path d="M42 4H22C29.8 11.2 33.4 22.8 29.8 39.2L42 36Z" fill="#2D8A56"/>
+    <path d="M16.2 32.0C19.6 25.4 25.0 19.4 32.8 14.2C27.2 20.8 23.2 27.0 21.0 34.0L16.2 32.0Z" fill="#F7F6F0"/>
+    <circle cx="19.8" cy="18.2" r="3.1" fill="#E8531E"/>
+  </g>
+  <text x="540" y="1068" text-anchor="middle" fill="#141A16" font-family="'Outfit', 'Cabinet Grotesk', system-ui, sans-serif" font-size="92" font-weight="700" letter-spacing="-0.03em">Freshly<tspan fill="#0B4631">Hub</tspan></text>
+  <text x="540" y="1136" text-anchor="middle" fill="#58635B" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="600" letter-spacing="0.16em">FRESH HARVEST, IN MINUTES</text>
+  <!-- Bottom origin footer -->
+  <text x="540" y="1768" text-anchor="middle" fill="#58635B" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="500" letter-spacing="0.08em">GUWAHATI · JORHAT · DIBRUGARH · SILCHAR</text>
+</svg>

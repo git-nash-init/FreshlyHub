@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="FreshlyHub 2.0 App Icon">
+  <defs>
+    <clipPath id="fh-app-pin-clip">
+      <path d="M24 43.2C24 43.2 8.5 31.4 8.5 19.6C8.5 11.4 15.1 5.6 24.4 5.6C29.6 5.6 34.4 5.2 38.6 4.6C39.2 4.5 39.7 5.0 39.6 5.6C39.0 9.9 39.5 14.4 39.5 19.6C39.5 31.4 24 43.2 24 43.2Z"/>
+    </clipPath>
+  </defs>
+  <!-- Deep botanical forest full-bleed canvas (safe for iOS squircle and Android adaptive masks) -->
+  <rect width="1024" height="1024" fill="#0B4631"/>
+  <!-- Subtle architectural corner frame lines -->
+  <rect x="76" y="76" width="872" height="872" rx="180" stroke="#165C43" stroke-width="2"/>
+  <path d="M0 780C240 700 460 830 720 756C850 719 945 690 1024 668V1024H0V780Z" fill="#093B29"/>
+  <!-- Centered folded leaf + delivery hub pin emblem -->
+  <g transform="translate(152, 136) scale(15)" clip-path="url(#fh-app-pin-clip)">
+    <path d="M24 43.2C24 43.2 8.5 31.4 8.5 19.6C8.5 11.4 15.1 5.6 24.4 5.6C29.6 5.6 34.4 5.2 38.6 4.6C39.2 4.5 39.7 5.0 39.6 5.6C39.0 9.9 39.5 14.4 39.5 19.6C39.5 31.4 24 43.2 24 43.2Z" fill="#F7F6F0"/>
+    <path d="M42 4H22C29.8 11.2 33.4 22.8 29.8 39.2L42 36Z" fill="#D5E3D9"/>
+    <path d="M16.2 32.0C19.6 25.4 25.0 19.4 32.8 14.2C27.2 20.8 23.2 27.0 21.0 34.0L16.2 32.0Z" fill="#0B4631"/>
+    <circle cx="19.8" cy="18.2" r="3.1" fill="#E8531E"/>
+  </g>
+</svg>

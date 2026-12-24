@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none" role="img" aria-label="Local farm harvest fresh to your kitchen">
+  <rect width="640" height="480" rx="14" fill="#EFECE3"/>
+  <rect x="24" y="24" width="592" height="432" rx="12" fill="#FDFCF9" stroke="#E3DFD3" stroke-width="1.5"/>
+  <!-- Architectural ground shelf -->
+  <rect x="96" y="346" width="448" height="2" fill="#CFCAB8"/>
+  <!-- Soft botanical backdrop arch -->
+  <path d="M180 346V214C180 136.68 242.68 74 320 74C397.32 74 460 136.68 460 214V346H180Z" fill="#E3ECE6"/>
+  <!-- Tall leafy greens -->
+  <path d="M262 238C226 198 220 140 248 102C282 132 292 184 262 238Z" fill="#2D8A56"/>
+  <path d="M260 232L252 136" stroke="#FDFCF9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 240C350 184 374 132 418 110C424 162 398 214 352 240Z" fill="#0B4631"/>
+  <path d="M356 232L400 136" stroke="#E3ECE6" stroke-width="3" stroke-linecap="round"/>
+  <!-- Crate / Harvest basket -->
+  <rect x="196" y="236" width="248" height="110" rx="10" fill="#0B4631"/>
+  <rect x="196" y="272" width="248" height="2" fill="#186045"/>
+  <rect x="196" y="308" width="248" height="2" fill="#186045"/>
+  <!-- Heirloom tomato & citrus silhouettes peeking over basket -->
+  <circle cx="298" cy="222" r="38" fill="#E8531E"/>
+  <path d="M298 184L292 174M298 184L306 173M298 184L286 184" stroke="#0B4631" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="362" cy="228" r="28" fill="#BD7E14"/>
+  <path d="M352 216C358 212 366 212 372 216" stroke="#FDFCF9" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Cream origin tag inside crate -->
+  <rect x="266" y="282" width="108" height="28" rx="6" fill="#F7F6F0"/>
+  <text x="320" y="300" text-anchor="middle" fill="#0B4631" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="0.06em">HARVEST 6AM</text>
+  <!-- Stamp badge -->
+  <rect x="444" y="62" width="132" height="36" rx="8" fill="#FDFCF9" stroke="#B9CFC1" stroke-width="1.5"/>
+  <circle cx="464" cy="80" r="6" fill="#2D8A56"/>
+  <text x="480" y="84" fill="#141A16" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600">Assam Farms</text>
+  <!-- Caption strip -->
+  <text x="64" y="408" fill="#58635B" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500" letter-spacing="0.08em">01 / MORNING-PICKED PRODUCE</text>
+</svg>

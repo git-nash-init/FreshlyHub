@@ -1,0 +1,22 @@
+{
+  "name": "@freshlyhub/shared",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure TypeScript domain types, catalog, content, i18n, validators, and reactive store for FreshlyHub 2.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./catalog": "./src/data/catalog.ts",
+    "./content": "./src/data/content.ts",
+    "./i18n": "./src/i18n/translations.ts",
+    "./validators": "./src/utils/validators.ts",
+    "./states": "./src/utils/states.ts",
+    "./store": "./src/store/freshlyStore.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

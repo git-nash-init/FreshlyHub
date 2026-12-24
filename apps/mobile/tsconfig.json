@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": false,
+    "noEmit": true,
+    "strict": true,
+    "types": ["react"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@freshlyhub/design-tokens": ["../../packages/design-tokens/src/index.ts"],
+      "@freshlyhub/icons": ["../../packages/icons/src/index.ts"],
+      "@freshlyhub/shared": ["../../packages/shared/src/index.ts"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
