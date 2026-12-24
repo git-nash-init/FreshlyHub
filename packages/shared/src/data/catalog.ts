@@ -720,7 +720,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 152,
     soldCount: 1120,
-    imageUrl: IMG.carrot,
+    imageUrl: '',
     fallbackColor: '#E8D6BC',
     fallbackLabel: 'Fresh Ginger',
     variants: [

@@ -31,7 +31,7 @@ export const LandingPage: React.FC = () => {
   const heroItems = state.products.slice(0, 4);
   const miniStoreProducts = state.products
     .filter((p) => (miniCat === 'all' ? p.isBestSelling || p.isFlashDeal : p.categoryId === miniCat))
-    .slice(0, 8);
+    .slice(0, 6);
 
   return (
     <AppShell>

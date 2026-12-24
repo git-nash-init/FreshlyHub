@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { MAX_COMPARE_ITEMS } from '@freshlyhub/shared';
+import { MAX_COMPARE_ITEMS, isSafeUrl } from '@freshlyhub/shared';
 import type { Product } from '@freshlyhub/shared';
 import {
   EmptyStateView,
@@ -118,7 +118,7 @@ export default function CompareScreen() {
                     </View>
                     {compareProducts.map((p) => {
                       const showPhoto =
-                        !state.liteMode && !failedImages[p.id] && Boolean(p.imageUrl);
+                        !state.liteMode && !failedImages[p.id] && isSafeUrl(p.imageUrl);
                       return (
                         <View
                           key={p.id}

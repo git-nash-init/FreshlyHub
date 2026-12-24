@@ -31,6 +31,7 @@ export const ProfileSettingsLegalPage: React.FC = () => {
   const [email, setEmail] = useState(state.user.email);
   const [phone, setPhone] = useState(state.user.phone);
   const [emailErr, setEmailErr] = useState<string | null>(null);
+  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
 
   if (path.startsWith('/maintenance')) {
     return (
@@ -190,15 +191,52 @@ export const ProfileSettingsLegalPage: React.FC = () => {
             <button
               type="button"
               className="fh-btn fh-btn-sm fh-btn-danger"
-              onClick={() => {
-                if (window.confirm('Request account deletion? Your active orders must settle first.')) {
-                  store.signOut();
-                }
-              }}
+              onClick={() => setConfirmDeleteAccount(true)}
             >
               Delete Account
             </button>
           </div>
+          {confirmDeleteAccount && (
+            <div
+              role="alertdialog"
+              aria-label="Confirm account deletion"
+              style={{
+                marginTop: 8,
+                padding: 12,
+                borderRadius: 'var(--fh-radius-sm)',
+                border: '1px solid var(--fh-danger)',
+                background: 'var(--fh-surface-sunken)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+                flexWrap: 'wrap',
+              }}
+            >
+              <span style={{ fontSize: 13, color: 'var(--fh-ink)' }}>
+                Request account deletion? Your active orders must settle first.
+              </span>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button
+                  type="button"
+                  className="fh-btn fh-btn-sm fh-btn-outline"
+                  onClick={() => setConfirmDeleteAccount(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="fh-btn fh-btn-sm fh-btn-danger"
+                  onClick={() => {
+                    setConfirmDeleteAccount(false);
+                    store.signOut();
+                  }}
+                >
+                  Confirm Delete
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </AppShell>

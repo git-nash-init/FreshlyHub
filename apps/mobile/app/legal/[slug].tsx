@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BLOG_POSTS, LEGAL_DOCS } from '@freshlyhub/shared';
+import { BLOG_POSTS, LEGAL_DOCS, isSafeUrl } from '@freshlyhub/shared';
 import type { LegalDocSlug } from '@freshlyhub/shared';
 import {
   EmptyStateView,
@@ -122,7 +122,7 @@ export default function LegalAndBlogScreen() {
             {BLOG_POSTS.map((post) => {
               const expanded = expandedPostId === post.id;
               const showPhoto =
-                !state.liteMode && !failedImages[post.id] && Boolean(post.imageUrl);
+                !state.liteMode && !failedImages[post.id] && isSafeUrl(post.imageUrl);
               return (
                 <View
                   key={post.id}

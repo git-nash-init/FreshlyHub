@@ -1,6 +1,6 @@
 /**
  * FreshlyHub 2.0 Core Domain Types
- * Covers every feature audited from FreshlyHub v1.0 APK (com.ujudebug.freshly_hub)
+ * Covers every feature planned for FreshlyHub 2.0
  * plus the 10 mandatory UI states and multi-hub quick-commerce extensions.
  */
 

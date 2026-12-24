@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { isSafeUrl } from '@freshlyhub/shared';
 import type { Product } from '@freshlyhub/shared';
 import { useFreshly, useSafeHaptics, nativeFonts } from '../hooks/useFreshly';
 import { FhIcon } from './FhIcon';
@@ -49,7 +50,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const qty = store.getProductQty(product.id, variant?.id);
   const isWishlisted = state.wishlistIds.includes(product.id);
   const isRestockRequested = state.restockRequestIds.includes(product.id);
-  const showPhoto = !state.liteMode && !imgFailed && Boolean(product.imageUrl);
+  const showPhoto = !state.liteMode && !imgFailed && isSafeUrl(product.imageUrl);
 
   const pulseStepper = () => {
     Animated.sequence([

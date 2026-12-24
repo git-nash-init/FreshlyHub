@@ -106,7 +106,7 @@ export default function OrderTrackingScreen() {
   const handleCallRider = () => {
     triggerLight();
     const phone = order.deliveryPartner?.phone ?? '+919864012345';
-    void Linking.openURL(`tel:${phone.replace(/\s+/g, '')}`);
+    void Linking.openURL(`tel:${phone.replace(/[^+\d]/g, '')}`);
   };
 
   return (

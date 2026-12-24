@@ -16,6 +16,7 @@ export const AddressesPage: React.FC = () => {
   const [isShipping, setIsShipping] = useState(true);
   const [isBilling, setIsBilling] = useState(false);
   const [errors, setErrors] = useState<Record<string, string | null>>({});
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,16 +98,51 @@ export const AddressesPage: React.FC = () => {
                   <button
                     type="button"
                     className="fh-btn fh-btn-sm fh-btn-danger"
-                    onClick={() => {
-                      if (window.confirm('Delete this saved address?')) {
-                        store.deleteAddress(addr.id);
-                      }
-                    }}
+                    onClick={() => setConfirmDeleteId(addr.id)}
                   >
                     <Icon name="trash" size={13} />
                     Delete
                   </button>
                 </div>
+                {confirmDeleteId === addr.id && (
+                  <div
+                    role="alertdialog"
+                    aria-label="Confirm delete address"
+                    style={{
+                      marginTop: 8,
+                      padding: 10,
+                      borderRadius: 'var(--fh-radius-sm)',
+                      border: '1px solid var(--fh-danger)',
+                      background: 'var(--fh-surface-sunken)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <span style={{ fontSize: 12, color: 'var(--fh-ink)' }}>Delete this saved address?</span>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="fh-btn fh-btn-sm fh-btn-outline"
+                        onClick={() => setConfirmDeleteId(null)}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="fh-btn fh-btn-sm fh-btn-danger"
+                        onClick={() => {
+                          store.deleteAddress(addr.id);
+                          setConfirmDeleteId(null);
+                        }}
+                      >
+                        Confirm
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}

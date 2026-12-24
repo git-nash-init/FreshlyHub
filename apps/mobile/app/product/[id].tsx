@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HUB_STORES } from '@freshlyhub/shared';
+import { HUB_STORES, isSafeUrl } from '@freshlyhub/shared';
 import {
   EmptyStateView,
   FhButton,
@@ -228,7 +228,7 @@ export default function ProductDetailScreen() {
               { backgroundColor: product.fallbackColor, borderRadius: radii.lg, borderColor: colors.border },
             ]}
           >
-            {!state.liteMode && !failedImages[activeImgIdx] && gallery[activeImgIdx] ? (
+            {!state.liteMode && !failedImages[activeImgIdx] && isSafeUrl(gallery[activeImgIdx]) ? (
               <Image
                 source={{ uri: gallery[activeImgIdx] }}
                 style={styles.heroImg}
@@ -303,7 +303,7 @@ export default function ProductDetailScreen() {
                       },
                     ]}
                   >
-                    {!state.liteMode && !failedImages[idx] ? (
+                    {!state.liteMode && !failedImages[idx] && isSafeUrl(uri) ? (
                       <Image source={{ uri }} style={styles.thumbImg} resizeMode="cover" />
                     ) : (
                       <FhIcon name="leaf" size={14} color="#141A16" />

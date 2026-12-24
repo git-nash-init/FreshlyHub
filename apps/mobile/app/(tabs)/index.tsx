@@ -11,7 +11,7 @@ import {
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { IconName } from '@freshlyhub/icons';
-import { CATEGORIES, HUB_STORES } from '@freshlyhub/shared';
+import { CATEGORIES, HUB_STORES, isSafeUrl } from '@freshlyhub/shared';
 import type { Product } from '@freshlyhub/shared';
 import {
   CategoryRailSkeleton,
@@ -427,7 +427,7 @@ export default function HomeScreen() {
                   { backgroundColor: dealOfDay.fallbackColor, borderRadius: radii.md },
                 ]}
               >
-                {!state.liteMode && !heroImgFailed && dealOfDay.imageUrl ? (
+                {!state.liteMode && !heroImgFailed && isSafeUrl(dealOfDay.imageUrl) ? (
                   <Image
                     source={{ uri: dealOfDay.imageUrl }}
                     style={styles.dotdImg}

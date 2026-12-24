@@ -172,7 +172,7 @@ export const OnboardingPage: React.FC = () => {
                     style={{
                       width: idx === step ? 24 : 8,
                       height: 8,
-                      borderRadius: 99,
+                      borderRadius: 'var(--fh-radius-pill)',
                       background: idx === step ? 'var(--fh-forest)' : 'var(--fh-border-strong)',
                       transition: 'width 200ms',
                     }}

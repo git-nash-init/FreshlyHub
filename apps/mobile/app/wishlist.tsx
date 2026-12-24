@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { isSafeUrl } from '@freshlyhub/shared';
 import type { Product } from '@freshlyhub/shared';
 import {
   EmptyStateView,
@@ -92,7 +93,7 @@ export default function WishlistScreen() {
               const qty = store.getProductQty(product.id, variant?.id);
               const isRestockRequested = state.restockRequestIds.includes(product.id);
               const showPhoto =
-                !state.liteMode && !failedImages[product.id] && Boolean(product.imageUrl);
+                !state.liteMode && !failedImages[product.id] && isSafeUrl(product.imageUrl);
 
               return (
                 <View

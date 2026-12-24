@@ -188,6 +188,18 @@ export const CartRail: React.FC = () => {
                   {bill.deliveryFee === 0 ? 'FREE' : formatPrice(bill.deliveryFee)}
                 </span>
               </div>
+              {bill.handlingFee > 0 && (
+                <div className="fh-bill-row">
+                  <span>Handling Fee</span>
+                  <span className="fh-mono">{formatPrice(bill.handlingFee)}</span>
+                </div>
+              )}
+              {bill.walletApplied > 0 && (
+                <div className="fh-bill-row savings">
+                  <span>Wallet Credit</span>
+                  <span className="fh-mono">-{formatPrice(bill.walletApplied)}</span>
+                </div>
+              )}
               <div className="fh-bill-row total">
                 <span>{t.cart.grandTotal}</span>
                 <span className="fh-mono">{formatPrice(bill.grandTotal)}</span>
