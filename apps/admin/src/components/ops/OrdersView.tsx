@@ -37,7 +37,7 @@ export function OrdersView({ initialTab = 'all', attention }: { initialTab?: Ord
   const riderName = (id?: string) => riders.find((r) => r.id === id)?.name;
 
   const columns: Column<Order>[] = [
-    { key: 'number', header: 'Order', cell: (o) => o.number, sortValue: (o) => o.number },
+    { key: 'number', header: 'Order', cell: (o) => <span className="whitespace-nowrap">{o.number}</span>, sortValue: (o) => o.number },
     {
       key: 'customer',
       header: 'Customer',

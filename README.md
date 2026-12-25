@@ -69,14 +69,20 @@ Settings in the customer app and web app have a "Demo tools" group that switches
 
 ### Android
 
-Needs the Android SDK and JDK 17 or newer.
+Needs the Android SDK and JDK 17 or newer. The first build downloads the Android NDK (about 2 GB).
 
 ```
 cd apps/customer
-npx expo run:android --variant release
+npx expo prebuild --platform android
+cd android
+.\gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
 ```
 
-The same command works in `apps/rider`. APKs are written under `android/app/build/outputs/apk/release/`.
+The same steps work in `apps/rider`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. `arm64-v8a` covers current phones and `x86_64` covers the desktop emulator.
+
+These release APKs are signed with the Android debug key, which is fine for installing on test phones. A Play Store upload needs your own upload key, or an EAS build (`eas build -p android`).
+
+On a machine with a small system drive, set `GRADLE_USER_HOME` to a folder on another drive before building. The Gradle cache and the build output take several gigabytes.
 
 ### iOS
 
@@ -108,7 +114,7 @@ npm run lint
 
 ## Product photos
 
-Photos come from Wikimedia Commons under free licences and are credited in `docs/image-credits.md`. They are stand-ins. To replace them, put the real files in `packages/assets/images/` using the same file names (the product id) and run `npm run images` to regenerate the lists, or change `image` on a product in `packages/core/src/data/catalog.ts`.
+Photos come from Wikimedia Commons under free licences and are credited in `docs/image-credits.md`. They are stand-ins, and 89 of the 107 image slots have one; the rest show a tinted tile with the category icon. To replace them, put the real files in `packages/assets/images/` using the same file names (the product id) and run `npm run images` to regenerate the lists, or change `image` on a product in `packages/core/src/data/catalog.ts`.
 
 ## Brand assets
 
