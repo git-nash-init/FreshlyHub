@@ -82,6 +82,12 @@ The same steps work in `apps/rider`. The APK is written to `android/app/build/ou
 
 These release APKs are signed with the Android debug key, which is fine for installing on test phones. A Play Store upload needs your own upload key, or an EAS build (`eas build -p android`).
 
+On Windows, keep the repository in a short folder such as `D:\fh`. In a long path the native build stops with "Filename longer than 260 characters". If the repository has to stay where it is, add this line inside the `android { }` block of the generated `android/app/build.gradle`, with any short folder:
+
+```
+externalNativeBuild { cmake { buildStagingDirectory = file("D:/b/c") } }
+```
+
 On a machine with a small system drive, set `GRADLE_USER_HOME` to a folder on another drive before building. The Gradle cache and the build output take several gigabytes.
 
 ### iOS
