@@ -1,0 +1,20 @@
+{
+  "name": "@freshlyhub/ui-web",
+  "version": "2.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@freshlyhub/tokens": "*",
+    "@freshlyhub/core": "*",
+    "@phosphor-icons/react": "^2.1.10",
+    "@freshlyhub/assets": "*"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "@types/react": "~19.3.0"
+  }
+}

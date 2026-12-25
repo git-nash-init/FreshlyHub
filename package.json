@@ -1,20 +1,26 @@
 {
-  "name": "freshlyhub-monorepo",
+  "name": "freshlyhub",
   "version": "2.0.0",
   "private": true,
-  "description": "FreshlyHub 2.0 quick-commerce monorepo (Web Storefront, Web App, and Native Android/iOS Mobile App)",
+  "description": "FreshlyHub 2.0: customer app, delivery partner app, website + web app, admin panel",
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
-    "dev:web": "npm run dev --workspace=apps/web",
-    "build:web": "npm run build --workspace=apps/web",
-    "dev:mobile": "npm run start --workspace=apps/mobile",
+    "customer": "npm run start --workspace=@freshlyhub/customer",
+    "rider": "npm run start --workspace=@freshlyhub/rider",
+    "web": "npm run dev --workspace=@freshlyhub/web",
+    "admin": "npm run dev --workspace=@freshlyhub/admin",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "lint": "npm run lint --workspaces --if-present",
+    "images": "node scripts/fetch-images.mjs"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.3"
   }
 }

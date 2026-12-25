@@ -1,30 +1,28 @@
-# Dependencies
 node_modules/
-.pnp
-.pnp.js
-
-# Builds
-dist/
-dist-verify/
-build/
 .expo/
-.expo-shared/
-android/app/build/
-ios/Pods/
-ios/build/
-
-# Environment
+dist/
+web-build/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+expo-env.d.ts
 .env
-.env.local
-.env.*.local
-
-# Logs & OS
+.env*.local
 *.log
-npm-debug.log*
 .DS_Store
 Thumbs.db
-*.tmp
-
-# IDE
 .vscode/
 .idea/
+/apps/*/android
+/apps/*/ios
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+/scripts/.cache/
+/builds/*
+!/builds/.gitkeep

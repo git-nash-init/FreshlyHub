@@ -1,0 +1,115 @@
+# FreshlyHub 2.0
+
+Groceries in minutes across Guwahati. This repository holds the complete front end: four apps on one shared design system and one shared mock data layer.
+
+| App | Folder | What it is | Tech |
+| --- | --- | --- | --- |
+| Customer app | `apps/customer` | Android and iOS shopping app (`com.freshlyhub.app`) | Expo SDK 58, React Native, expo-router |
+| Delivery partner app | `apps/rider` | Android and iOS app for riders (`com.freshlyhub.rider`) | Expo SDK 58, React Native, expo-router |
+| Website and web app | `apps/web` | Marketing site at `/`, shopping web app at `/shop` | Next.js 16, Tailwind v4 |
+| Admin panel | `apps/admin` | Back-office console | Next.js 16, Tailwind v4 |
+
+Shared packages:
+
+| Package | Purpose |
+| --- | --- |
+| `packages/core` | Types, seeded catalogue and demo data, state stores, mock API client, pricing rules, translations (English, Hindi, Bengali) |
+| `packages/tokens` | Design tokens as TypeScript and CSS variables |
+| `packages/assets` | Logo, app icons, product photos |
+| `packages/ui-native` | React Native component kit (customer and rider apps) |
+| `packages/ui-web` | Web component kit (website, web app, admin) |
+
+The design system is documented in [DESIGN.md](DESIGN.md). It follows the schema of the Airbnb file from `awesome-design-md`, kept for reference in `docs/design/reference/`.
+
+## This is a front-end build
+
+There is no backend yet. Every app reads and writes through the mock layer in `packages/core`:
+
+- Data is seeded (88 products, 10 categories, 5 stores, 10 service areas in Guwahati) and saved on the device or in the browser.
+- The four apps do not sync with each other. An order placed in the customer app does not appear in the rider app or the admin panel.
+- Payments, OTPs, notifications, uploads and maps are simulated. No money moves and nothing is sent anywhere.
+- All data access goes through `ApiClient` in `packages/core/src/api.ts` and the stores in `packages/core/src/store/`, so a real backend can replace the mock without changing screens.
+
+## Run it
+
+Requires Node 20.19 or newer.
+
+```
+npm install
+```
+
+| Command | Opens |
+| --- | --- |
+| `npm run web` | Website and web app at http://localhost:3000 |
+| `npm run admin` | Admin panel at http://localhost:3100 |
+| `npm run customer` | Expo dev server for the customer app (press `a` for Android, scan the QR for a phone) |
+| `npm run rider` | Expo dev server for the delivery partner app |
+
+To preview a mobile app in a desktop browser:
+
+```
+npm run web --workspace=@freshlyhub/customer
+npm run web --workspace=@freshlyhub/rider -- --port 8082
+```
+
+### Demo sign-ins
+
+| Where | Use | Result |
+| --- | --- | --- |
+| Customer app and web app | Phone `98640 12345`, any 4-digit code | Demo account with past orders, wallet balance and points |
+| Customer app and web app | Any other 10-digit number | A new, empty account |
+| Any OTP screen | Code `0000` | Shows the wrong-code state |
+| Delivery partner app | Phone `97070 11223`, any 4-digit code | An approved partner with earnings history |
+| Delivery partner app | Any other number | Starts registration and KYC |
+| Admin panel | "Use demo login" on the sign-in page | Owner access |
+
+Settings in the customer app and web app have a "Demo tools" group that switches the mock network between online, slow, offline and server error, so loading and error states can be seen.
+
+## Build
+
+### Android
+
+Needs the Android SDK and JDK 17 or newer.
+
+```
+cd apps/customer
+npx expo run:android --variant release
+```
+
+The same command works in `apps/rider`. APKs are written under `android/app/build/outputs/apk/release/`.
+
+### iOS
+
+iOS apps cannot be compiled on Windows. Two ways to run them:
+
+1. Install Expo Go on an iPhone, run `npm run customer` (or `rider`) and scan the QR code.
+2. Build in Expo's cloud with your own Expo and Apple Developer accounts:
+
+```
+npm install -g eas-cli
+eas login
+cd apps/customer
+eas build -p ios
+```
+
+### Web
+
+```
+npm run build --workspace=@freshlyhub/web
+npm run build --workspace=@freshlyhub/admin
+```
+
+## Checks
+
+```
+npm run typecheck
+npm run lint
+```
+
+## Product photos
+
+Photos come from Wikimedia Commons under free licences and are credited in `docs/image-credits.md`. They are stand-ins. To replace them, put the real files in `packages/assets/images/` using the same file names (the product id) and run `npm run images` to regenerate the lists, or change `image` on a product in `packages/core/src/data/catalog.ts`.
+
+## Brand assets
+
+`node scripts/build-brand.mjs` regenerates the logo files, app icons, splash images and favicons from the mark defined in the script.

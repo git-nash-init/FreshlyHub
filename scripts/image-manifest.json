@@ -1,0 +1,537 @@
+{
+  "fv-tomato": {
+    "query": "category:Red tomatoes | category:Tomatoes in India",
+    "file": "File:Grapes of red tomatoes 02.jpg",
+    "crop": "centre"
+  },
+  "fv-potato": {
+    "query": "category:Potatoes",
+    "file": "File:Guldöje.jpg",
+    "crop": "centre"
+  },
+  "fv-onion": {
+    "query": "category:Red onions",
+    "file": "File:Red Onions .jpg",
+    "crop": "centre"
+  },
+  "fv-carrot": {
+    "query": "category:Carrots",
+    "file": "File:Liat Portal for Foodie Disorder - Carrots from San Francisco farmers market.jpg",
+    "crop": "centre"
+  },
+  "fv-cauliflower": {
+    "query": "category:Cauliflower",
+    "file": "File:Brassica oleracea var. botrytis (Coliflor).jpg",
+    "crop": "centre"
+  },
+  "fv-brinjal": {
+    "query": "category:Solanum melongena (fruit)",
+    "file": "File:Tarum.jpg",
+    "crop": "centre"
+  },
+  "fv-okra": {
+    "query": "category:Okra in India | category:Okra | category:Okra in Japan",
+    "file": "File:India - Koyambedu Market - Ladies Finger 03 (3986242135).jpg",
+    "crop": "centre"
+  },
+  "fv-cucumber": {
+    "query": "category:Cucumbers",
+    "file": "File:Liat Portal for Foodie Disorder - Cucumbers.jpg",
+    "crop": "centre"
+  },
+  "fv-green-chilli": {
+    "query": "category:Green chili peppers | category:Green chillies in India",
+    "file": "File:GreenChilli01.JPG",
+    "crop": "centre"
+  },
+  "fv-ginger": {
+    "query": "category:Ginger",
+    "file": "File:Raices de jengibre (Zingiber officinale).jpg",
+    "crop": "centre"
+  },
+  "fv-garlic": {
+    "query": "category:Garlic",
+    "file": "File:Liat Portal for Foodie Disorder - Garlic Bulbs and Cloves.jpg",
+    "crop": "centre"
+  },
+  "fv-coriander": {
+    "query": "category:Coriandrum sativum (leaves) | category:Coriandrum sativum as food",
+    "file": "File:כוסברה.JPG",
+    "crop": "centre"
+  },
+  "fv-spinach": {
+    "query": "category:Spinach",
+    "file": "File:Spinat IMG 20220504 134221.jpg",
+    "crop": "centre"
+  },
+  "fv-lai-xaak": {
+    "query": "category:Mustard greens | category:Brassica juncea",
+    "file": "File:Mustardgreensraw.jpg",
+    "crop": "centre"
+  },
+  "fv-kaji-nemu": {
+    "query": "category:Assam lemon | category:Lemons in India",
+    "file": "File:কাজিনেমু.jpg",
+    "crop": "centre"
+  },
+  "fv-banana": {
+    "query": "category:Bananas in Assam | category:Bananas displayed for sale",
+    "file": "File:Bunch of bananas on sale.jpg",
+    "crop": "centre"
+  },
+  "fv-apple": {
+    "query": "category:Red apples",
+    "file": "File:Македонско црвено јаболко.jpg",
+    "crop": "centre"
+  },
+  "fv-orange": {
+    "query": "category:Oranges for sale | category:Oranges",
+    "file": "File:Winterswijk (NL), Wochenmarkt -- 2016 -- 4139.jpg",
+    "crop": "centre"
+  },
+  "fv-papaya": {
+    "query": "category:Papaya as food | category:Carica papaya (fruit)",
+    "file": "File:Batido de papaya.jpg",
+    "crop": "centre"
+  },
+  "fv-pineapple": {
+    "query": "category:Pineapples",
+    "file": "File:Pineapple common fruits in Western Equatoria State (Re-Ibo Payam Tumbura County) South Sudan.jpg",
+    "crop": "centre"
+  },
+  "fish-rohu": {
+    "query": "category:Labeo rohita | category:Rohu",
+    "file": "File:Rohu (Labeo rohita).jpg",
+    "crop": "centre"
+  },
+  "fish-catla": {
+    "query": "category:Catla catla",
+    "file": "File:Catla fish displayed for sale at Boiddar Bazar, Sonargaon.jpg",
+    "crop": "centre"
+  },
+  "fish-pabda": {
+    "query": "category:Ompok pabda | category:Ompok bimaculatus | category:Ompok pabo",
+    "file": "File:Butterfish (Pabda).jpg",
+    "crop": "centre"
+  },
+  "fish-hilsa": {
+    "query": "category:Tenualosa ilisha | category:Tenualosa ilisha of Bangladesh | category:Tenualosa ilisha of India",
+    "file": "File:ইলিশ মাছ.JPG",
+    "crop": "centre"
+  },
+  "fish-prawns": {
+    "query": "category:Prawns in India | category:Prawns",
+    "file": "File:Prawns (in Plate) in Kakinada Fish Market, Andhra Pradesh, India.jpg",
+    "crop": "centre"
+  },
+  "fish-pomfret": {
+    "query": "category:Pampus argenteus | category:Pomfrets as food",
+    "file": "File:Raw Silver pomfret fish.jpg",
+    "crop": "centre"
+  },
+  "meat-chicken-curry": {
+    "query": "category:Chicken meat",
+    "file": null,
+    "crop": "centre"
+  },
+  "meat-chicken-breast": {
+    "query": "category:Chicken breasts",
+    "file": "File:Raw chicken slices.jpg",
+    "crop": "centre"
+  },
+  "meat-chicken-drumstick": {
+    "query": "category:Chicken legs (food)",
+    "file": null,
+    "crop": "centre"
+  },
+  "meat-mutton-curry": {
+    "query": "category:Lamb meat | category:Goat meat",
+    "file": null,
+    "crop": "centre"
+  },
+  "egg-white": {
+    "query": "category:White chicken eggs",
+    "file": "File:White chicken eggs.jpg",
+    "crop": "centre"
+  },
+  "egg-brown": {
+    "query": "category:Brown chicken eggs",
+    "file": "File:HK 荃灣 Tsuen Wan 建明街 Kin Ming Street 昌華大廈 Cheong Wah Building 快甜美麵包西餅 Tasty Bakery January 2021 SS2 03.jpg",
+    "crop": "centre"
+  },
+  "egg-duck": {
+    "query": "category:Duck eggs",
+    "file": "File:Duck Eggs.jpg",
+    "crop": "south"
+  },
+  "dairy-milk": {
+    "query": "category:Glasses of milk",
+    "file": "File:Vaso con leche, Madrid, España, 2021 03.jpg",
+    "crop": "centre"
+  },
+  "dairy-curd": {
+    "query": "category:Dahi",
+    "file": "File:Ju Ju Dhau.jpg",
+    "crop": "centre"
+  },
+  "dairy-paneer": {
+    "query": "category:Paneer",
+    "file": "File:Homemade Paneer cottage cheese cut into cubes.JPG",
+    "crop": "centre"
+  },
+  "dairy-butter": {
+    "query": "category:Butter",
+    "file": "File:Butter and Knive.jpg",
+    "crop": "centre"
+  },
+  "dairy-ghee": {
+    "query": "category:Ghee",
+    "file": "File:Pure Ghee-Homemade-Maharashtra.jpg",
+    "crop": "centre"
+  },
+  "dairy-cheese": {
+    "query": "category:Sliced cheese",
+    "file": null,
+    "crop": "centre"
+  },
+  "bakery-white-bread": {
+    "query": "category:Sliced bread | category:White bread",
+    "file": "File:Sliced sandwich breads 2021-8-28.jpg",
+    "crop": "centre"
+  },
+  "bakery-brown-bread": {
+    "query": "category:Whole wheat bread | category:Brown bread",
+    "file": "File:Bread (13805384963).jpg",
+    "crop": "centre"
+  },
+  "bakery-buns": {
+    "query": "category:Hamburger buns",
+    "file": "File:Bunska.jpg",
+    "crop": "centre"
+  },
+  "rice-joha": {
+    "query": "category:Joha rice",
+    "file": null,
+    "crop": "centre"
+  },
+  "rice-basmati": {
+    "query": "category:Basmati rice",
+    "file": "File:Basmati Rice (49683600583).jpg",
+    "crop": "centre"
+  },
+  "rice-everyday": {
+    "query": "category:Milled rice | category:Uncooked rice | category:Oryza sativa (cultivars) | category:White rice in Bangladesh",
+    "file": "File:Uncooked ST25 rice on bamboo surface.jpg",
+    "crop": "centre"
+  },
+  "rice-black": {
+    "query": "category:Black rice",
+    "file": "File:Black Rice.jpg",
+    "crop": "centre"
+  },
+  "atta-wheat": {
+    "query": "category:Whole wheat flour | category:Wheat flour | category:Flour",
+    "file": "File:Whole wheat grain flour being scooped.jpg",
+    "crop": "centre"
+  },
+  "atta-poha": {
+    "query": "category:Flattened rice | category:Poha",
+    "file": "File:Flattened rice1.jpg",
+    "crop": "centre"
+  },
+  "dal-masoor": {
+    "query": "category:Red lentils",
+    "file": "File:Red lentils - jules.jpg",
+    "crop": "centre"
+  },
+  "dal-moong": {
+    "query": "category:Mung beans | category:Mung Dal | category:Vigna radiata",
+    "file": "File:Mung Bean - ചെറുപയർ 01.JPG",
+    "crop": "centre"
+  },
+  "dal-toor": {
+    "query": "category:Pigeon peas in India | category:Cajanus cajan (seeds) | category:Cajanus cajan as food",
+    "file": "File:Split pigeon peas.jpg",
+    "crop": "centre"
+  },
+  "dal-chana": {
+    "query": "category:Chickpeas in India | category:Cicer arietinum (seeds)",
+    "file": "File:A aesthetic chickpea.JPG",
+    "crop": "centre"
+  },
+  "oil-mustard": {
+    "query": "category:Mustard oil in India | category:Bottles of oil | category:Cooking oils | category:Vegetable oils",
+    "file": "File:Mustard Oil & Seeds - Kolkata 2003-10-31 00537.JPG",
+    "crop": "centre"
+  },
+  "oil-sunflower": {
+    "query": "category:Sunflower oil",
+    "file": "File:2022 sunflower oil - manufacturing dates 01.jpg",
+    "crop": "centre"
+  },
+  "spice-turmeric": {
+    "query": "category:Turmeric powder",
+    "file": "File:Turmeric Powder on a Spoon - Black Background.jpg",
+    "crop": "centre"
+  },
+  "spice-red-chilli": {
+    "query": "category:Chilli powder",
+    "file": "File:Chilli Powder2.JPG",
+    "crop": "centre"
+  },
+  "spice-cumin": {
+    "query": "category:Cumin | category:Cumin in India",
+    "file": "File:Seeds of Cumin.jpg",
+    "crop": "centre"
+  },
+  "spice-pepper": {
+    "query": "category:Peppercorns | category:Black pepper",
+    "file": "File:Black Pepper IMG 4866 - 02.jpg",
+    "crop": "centre"
+  },
+  "salt-iodised": {
+    "query": "category:Salt in India | category:Sea salt | category:Salt shakers",
+    "file": "File:2020-10-16 10 50 11 A sample of Superior Crystal Gourmet Sea Salt in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+    "crop": "centre"
+  },
+  "sugar-white": {
+    "query": "category:Granulated sugar",
+    "file": "File:Azucar Blanco Refino.JPG",
+    "crop": "centre"
+  },
+  "snack-chips": {
+    "query": "category:Potato chips in India | category:Potato chips",
+    "file": "File:Corrugated Potato Chips - Kolkata 2014-11-25 9689.JPG",
+    "crop": "centre"
+  },
+  "snack-namkeen": {
+    "query": "category:Namkeen",
+    "file": "File:Mixture(Baramaja).jpg",
+    "crop": "centre"
+  },
+  "snack-peanuts": {
+    "query": "category:Roasted peanuts",
+    "file": "File:Roasted Peanuts (54251297906).jpg",
+    "crop": "centre"
+  },
+  "snack-biscuits": {
+    "query": "category:Marie biscuits | category:Biscuits",
+    "file": "File:Morinaga marie biscuit 2014-2.jpg",
+    "crop": "centre"
+  },
+  "snack-cookies": {
+    "query": "category:Chocolate chip cookies",
+    "file": "File:Cookies (54547321242).jpg",
+    "crop": "centre"
+  },
+  "snack-chocolate": {
+    "query": "category:Dark chocolate bars | category:Dark chocolate",
+    "file": "File:Schokolade-schwarz.jpg",
+    "crop": "centre"
+  },
+  "snack-noodles": {
+    "query": "category:Instant noodles",
+    "file": null,
+    "crop": "centre"
+  },
+  "drink-orange-juice": {
+    "query": "category:Orange juice",
+    "file": "File:Naranjada.jpg",
+    "crop": "centre"
+  },
+  "drink-coconut-water": {
+    "query": "category:Coconut water",
+    "file": "File:Buko drink (Philippines).jpg",
+    "crop": "centre"
+  },
+  "tea-ctc": {
+    "query": "category:CTC tea | category:Assam tea",
+    "file": "File:Assam CTC Hanamizuki 2009.JPG",
+    "crop": "centre"
+  },
+  "tea-orthodox": {
+    "query": "category:Tea leaves | category:Assam tea",
+    "file": null,
+    "crop": "centre"
+  },
+  "tea-green": {
+    "query": "category:Green tea | category:Tea bags",
+    "file": null,
+    "crop": "centre"
+  },
+  "coffee-instant": {
+    "query": "category:Instant coffee",
+    "file": null,
+    "crop": "centre"
+  },
+  "coffee-filter": {
+    "query": "category:Coffee grounds | category:Coffee powder",
+    "file": "File:Finely grounded coffee beans in white bowl.png",
+    "crop": "centre"
+  },
+  "as-bhut-jolokia": {
+    "query": "category:Capsicum chinense 'Bhut Jolokia'",
+    "file": "File:Bhoot Jolokia ( Ghost Chili pepper ).jpg",
+    "crop": "centre"
+  },
+  "as-bamboo-shoot": {
+    "query": "category:Bamboo shoot pickle | category:Bamboo shoots in India",
+    "file": "File:Dalle Khursani And Fermented Bamboo Shoot Pickle.jpg",
+    "crop": "centre"
+  },
+  "as-ou-tenga": {
+    "query": "category:Elephant apple | category:Dillenia indica (fruit)",
+    "file": "File:ElephantApple11 Mounts Asit.jpg",
+    "crop": "centre"
+  },
+  "as-til-pitha": {
+    "query": "category:Til pitha",
+    "file": "File:Assamese Til Pitha.jpg",
+    "crop": "centre"
+  },
+  "as-narikol-laru": {
+    "query": "category:Coconut laddu",
+    "file": "File:Narikel er Naaru- Agartala- Tripura.jpg",
+    "crop": "centre"
+  },
+  "as-honey": {
+    "query": "category:Honey jars | category:Honey in India",
+    "file": null,
+    "crop": "centre"
+  },
+  "as-jaggery": {
+    "query": "category:Jaggery",
+    "file": "File:Jiggery, shaped.JPG",
+    "crop": "centre"
+  },
+  "home-dishwash": {
+    "query": "",
+    "file": null,
+    "crop": "centre"
+  },
+  "home-detergent": {
+    "query": "",
+    "file": null,
+    "crop": "centre"
+  },
+  "home-floor-cleaner": {
+    "query": "",
+    "file": null,
+    "crop": "centre"
+  },
+  "home-garbage-bags": {
+    "query": "",
+    "file": null,
+    "crop": "centre"
+  },
+  "care-soap": {
+    "query": "category:Soap bars | category:Bar soap",
+    "file": "File:Renkli El Sabunları.jpg",
+    "crop": "centre"
+  },
+  "care-toothpaste": {
+    "query": "",
+    "file": null,
+    "crop": "centre"
+  },
+  "care-handwash": {
+    "query": "",
+    "file": null,
+    "crop": "centre"
+  },
+  "cat-fruits-vegetables": {
+    "query": "category:Fruit and vegetable markets",
+    "file": "File:Food-healthy-vegetables-potatoes (23958160949).jpg",
+    "crop": "centre"
+  },
+  "cat-fish-seafood": {
+    "query": "category:Fresh fish | category:Fish markets in India | category:Fresh fish markets in Malaysia",
+    "file": "File:India - Fish in the market - 0881.jpg",
+    "crop": "centre"
+  },
+  "cat-meat-eggs": {
+    "query": "category:Chicken eggs",
+    "file": "File:Eier verschiedener Hühnerrassen.jpg",
+    "crop": "centre"
+  },
+  "cat-dairy-bakery": {
+    "query": "category:Dairy product | category:Milk",
+    "file": "File:Домашни колачиња со млеко.jpg",
+    "crop": "centre"
+  },
+  "cat-rice-atta-dal": {
+    "query": "category:Legumes",
+    "file": "File:3 types of lentil.jpg",
+    "crop": "centre"
+  },
+  "cat-oil-masala": {
+    "query": "category:Spices of India",
+    "file": "File:Spices in an Indian kitchen.JPG",
+    "crop": "centre"
+  },
+  "cat-snacks-drinks": {
+    "query": "category:Indian snack foods | category:Indian snack | category:Indian snacks | category:Snacks of India | category:Namkeen",
+    "file": "File:Mixture(Baramaja).jpg",
+    "crop": "centre"
+  },
+  "cat-tea-coffee": {
+    "query": "category:Cups of tea",
+    "file": "File:Morning breakfast with a cup of milk tea and biscuits (এক কাপ দুধ চা ও বিস্কুটের সাথে সকালের নাস্তা).jpg",
+    "crop": "centre"
+  },
+  "cat-assam-specials": {
+    "query": "category:Cuisine of Assam",
+    "file": "File:Kumol Saul with Aloo Pitika.jpg",
+    "crop": "centre"
+  },
+  "cat-home-care": {
+    "query": "category:Cleaning Supplies | category:Cleaning agents | category:Cleaning cloths",
+    "file": null,
+    "crop": "centre"
+  },
+  "banner-vegetables": {
+    "query": "category:Vegetable markets in India | category:Fruit and vegetable markets",
+    "file": "File:Baby Brinjal und weiteres Gemüse in Südindien.jpg",
+    "crop": "centre"
+  },
+  "banner-fish": {
+    "query": "category:Fish markets in India | category:Fish markets in Bangladesh",
+    "file": "File:Fish market Roing Arunachal DSCN3607.JPG",
+    "crop": "centre"
+  },
+  "banner-tea": {
+    "query": "category:Tea plantations in Assam",
+    "file": "File:A tea garden in Dibrugarh.jpg",
+    "crop": "centre"
+  },
+  "banner-assam": {
+    "query": "category:Cuisine of Assam | category:Brahmaputra in Assam",
+    "file": "File:Assamese Til Pitha.jpg",
+    "crop": "centre"
+  },
+  "store-hub": {
+    "query": "category:Grocery stores in India | category:Grocery shops in India | category:Grocery stores",
+    "file": "File:Pulses Red Chillies Ooty Market Nilgiris Aug25 A7CR 07122.jpg",
+    "crop": "centre"
+  },
+  "store-market": {
+    "query": "category:Markets in Assam | category:Vegetable markets in India",
+    "file": "File:A Weekly Market of Nagaon, Assam.jpg",
+    "crop": "centre"
+  },
+  "store-fish": {
+    "query": "category:Fish markets in India | category:Fish markets",
+    "file": "File:Fish market at Chittaranjan Park (943503956).jpg",
+    "crop": "centre"
+  },
+  "store-meat": {
+    "query": "category:Butchers in India | category:Butchers in Düsseldorf | category:Butcheries in Germany | category:Butchers in Austin, Texas",
+    "file": null,
+    "crop": "centre"
+  },
+  "store-bakery": {
+    "query": "category:Bakeries",
+    "file": "File:Brote roh 150-06.jpg",
+    "crop": "centre"
+  }
+}

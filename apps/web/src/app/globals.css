@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import '@freshlyhub/tokens/tokens.css';
+
+/* Shared components live outside this app, so Tailwind is told where to find their class names. */
+@source '../../../../packages/ui-web/src';
+
+/* Dialogs: slide up on phones, fade on desktop, slide in for drawers. Opening answers a click, so it animates. */
+@layer components {
+  .fh-dialog[open] {
+    animation: fh-rise 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .fh-drawer[open] {
+    animation: fh-slide-in 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .fh-dialog::backdrop {
+    animation: fh-fade 200ms ease-out;
+  }
+  .fh-toast {
+    animation: fh-rise 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (min-width: 640px) {
+    .fh-modal[open] {
+      animation: fh-pop 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+  }
+}
+
+@keyframes fh-rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes fh-pop {
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+}
+@keyframes fh-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fh-fade {
+  from {
+    opacity: 0;
+  }
+}
