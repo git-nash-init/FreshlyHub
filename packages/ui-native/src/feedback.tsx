@@ -1,6 +1,6 @@
 import { API_ERROR_COPY, type ApiError } from '@freshlyhub/core';
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, ScrollView, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, FadeOut, FadeOutDown, SlideInDown, SlideOutDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from './icons';
@@ -27,7 +27,7 @@ export function Sheet({ visible, onClose, title, children, footer, scroll = true
   const Body = scroll ? ScrollView : View;
   return (
     <Modal visible={visible} transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end' }}>
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Animated.View entering={FadeIn.duration(motion.duration.base)} exiting={FadeOut.duration(motion.duration.fast)} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.scrim }}>
           <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
         </Animated.View>
@@ -257,7 +257,7 @@ export function InlineNotice({ tone = 'info', icon, text, actionLabel, onAction 
         {text}
       </Text>
       {actionLabel ? (
-        <Pressable accessibilityRole="button" onPress={onAction} hitSlop={10}>
+        <Pressable accessibilityRole="button" onPress={onAction} hitSlop={14} style={{ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Text variant="titleSm" style={{ color: fg, fontSize: 13 }}>
             {actionLabel}
           </Text>

@@ -6,8 +6,11 @@ import { computeBill } from '../utils/pricing';
 import { ORDER_FLOW } from '../utils/format';
 import { PRODUCTS, STORES, getProduct, getStore } from './catalog';
 
-/** Fixed "now" for seed data so every app shows the same history. */
-export const SEED_NOW = new Date('2026-12-25T10:30:00+05:30');
+/**
+ * "Now" for seed data: the minute the app loads. Seeded orders, earnings and messages are placed
+ * relative to it, so the demo history looks recent on whatever day the app is opened.
+ */
+export const SEED_NOW = new Date(Math.floor(Date.now() / 60000) * 60000);
 const ago = (minutes: number) => new Date(SEED_NOW.getTime() - minutes * 60000).toISOString();
 const DAY = 1440;
 

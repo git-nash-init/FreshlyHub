@@ -3,7 +3,7 @@ import { Button, ConfirmSheet, FooterBar, IconButton, Row, Sheet, StepDots, Text
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SosButton, SosSheet } from '@/components/Sos';
@@ -57,7 +57,7 @@ export function DeliveryScaffold({ job, onLeaving, children, action, note }: Sta
   return (
     <View style={{ flex: 1, backgroundColor: colors.canvas, paddingTop: insets.top }}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <Row gap="xs" style={{ minHeight: 60, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs }}>
+      <Row gap="xs" style={{ minHeight: 60, paddingLeft: spacing.sm, paddingRight: layout.gutter, paddingVertical: spacing.xs }}>
         <IconButton icon="ArrowLeft" label="Back to home" size={TOUCH} onPress={() => (router.canGoBack() ? router.back() : goHome(router))} />
         <View style={{ flex: 1 }}>
           <Text variant="displaySm" accessibilityRole="header" accessibilityLiveRegion="polite" numberOfLines={1}>
@@ -76,7 +76,7 @@ export function DeliveryScaffold({ job, onLeaving, children, action, note }: Sta
         </Text>
       </View>
 
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: layout.gutter, paddingBottom: spacing.lg, gap: spacing.base }}>
           {children}
           <TextLink

@@ -82,11 +82,21 @@ The same steps work in `apps/rider`. The APK is written to `android/app/build/ou
 
 These release APKs are signed with the Android debug key, which is fine for installing on test phones. A Play Store upload needs your own upload key, or an EAS build (`eas build -p android`).
 
-On Windows, keep the repository in a short folder such as `D:\fh`. In a long path the native build stops with "Filename longer than 260 characters". If the repository has to stay where it is, add this line inside the `android { }` block of the generated `android/app/build.gradle`, with any short folder:
+On Windows, keep the repository in a short folder such as `D:\fh`. In a long path the native build stops with "Filename longer than 260 characters". If the repository has to stay where it is, make two changes to the generated `android/app/build.gradle`. Inside the `android { }` block, point the native build at any short folder:
 
 ```
 externalNativeBuild { cmake { buildStagingDirectory = file("D:/b/c") } }
 ```
+
+Inside `defaultConfig { }`, let CMake shorten long object file names. Without this line the short folder alone is not enough:
+
+```
+externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=240" } }
+```
+
+`npx expo prebuild --clean` regenerates the `android` folder and removes both lines, so add them again after it.
+
+Copies of the APKs built on this machine are kept in `builds/` (`FreshlyHub-customer-2.0.0.apk` and `FreshlyHub-partner-2.0.0.apk`). The folder is ignored by git.
 
 On a machine with a small system drive, set `GRADLE_USER_HOME` to a folder on another drive before building. The Gradle cache and the build output take several gigabytes.
 

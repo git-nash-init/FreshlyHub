@@ -234,7 +234,7 @@ function BannerCarousel({ banners }: { banners: Banner[] | undefined }) {
           <Tap key={banner.id} feedback="scale" onPress={() => router.push(banner.href as never)} label={`${banner.title}. ${banner.subtitle}. ${banner.cta}`}>
             <View style={{ width, height, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surfaceStrong }}>
               <Photo imageKey={banner.image} width={width} height={height} radius={0} />
-              <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.72)']} locations={[0.25, 1]} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
+              <LinearGradient colors={['rgba(0,0,0,0.12)', 'rgba(0,0,0,0.58)', 'rgba(0,0,0,0.82)']} locations={[0, 0.42, 1]} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
               <View style={{ position: 'absolute', left: spacing.base, right: spacing.base, bottom: spacing.base, gap: 2 }}>
                 <Text variant="displayMd" style={{ color: '#FFFFFF' }}>
                   {banner.title}

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from './icons';
 import { IconButton, Row, Tap, Text } from './primitives';
@@ -95,7 +95,7 @@ export function Screen({ children, bare, scroll = true, padded, footer, onRefres
     <View style={{ flex: 1, backgroundColor: colors[background], paddingTop: insets.top }}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       {bare ? null : <Header {...header} />}
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         {body}
         {footer ? <FooterBar>{footer}</FooterBar> : null}
       </KeyboardAvoidingView>
