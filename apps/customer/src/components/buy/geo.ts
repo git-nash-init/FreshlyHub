@@ -1,4 +1,4 @@
-import type { Address } from '@freshlyhub/core';
+import { buildRoute, planRide, type Address, type RidePlan } from '@freshlyhub/core';
 import type { MapPoint } from '@/components/MiniMap';
 
 /** MiniMap draws on a 360 by 240 canvas and crops it to fill its box. */
@@ -37,4 +37,23 @@ export const STORE_POINT: MapPoint = { x: 0.14, y: 0.25 };
 export function trackingPin(address: Pick<Address, 'lat' | 'lng'>): MapPoint {
   const point = pointFromLatLng(address.lat, address.lng);
   return { x: clamp(point.x, 0.42, 0.88), y: clamp(point.y, 0.55, 0.86) };
+}
+
+/** The two lanes on the drawn map that run its full height. */
+const LANES = [109, 197];
+/** The bike waits just clear of the store marker and stops just short of the pin, so it covers neither. */
+const LEAVE_GAP = 16;
+const ARRIVE_GAP = 20;
+
+/**
+ * The ride from the store to the pin: along the main road, down the nearest lane, then across to the door.
+ * It takes `seconds` from leaving the store to pulling up outside.
+ */
+export function planTrackingRide(store: MapPoint, pin: MapPoint, seconds: number): RidePlan {
+  const from = { x: store.x * MAP_CANVAS.width, y: store.y * MAP_CANVAS.height };
+  const to = { x: pin.x * MAP_CANVAS.width, y: pin.y * MAP_CANVAS.height };
+  const lane = LANES.reduce((best, x) => (Math.abs(x - to.x) < Math.abs(best - to.x) ? x : best));
+  const route = buildRoute([from, { x: lane, y: from.y }, { x: lane, y: to.y }, to]);
+  const start = Math.min(LEAVE_GAP, route.length * 0.15);
+  return planRide(route, { duration: seconds, from: start, to: Math.max(start, route.length - Math.min(ARRIVE_GAP, route.length * 0.2)) });
 }

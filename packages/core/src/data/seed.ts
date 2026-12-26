@@ -137,6 +137,13 @@ export const SEED_ORDERS: Order[] = [
   }),
 ];
 
+const SEED_ORDER_IDS = new Set(SEED_ORDERS.map((order) => order.id));
+/**
+ * True for the sample orders that ship with the app. The demo order simulation leaves these in the
+ * status they were written with; it only moves orders placed by the person using the app.
+ */
+export const isSeedOrder = (orderId: string) => SEED_ORDER_IDS.has(orderId);
+
 export const SEED_WALLET_TXNS: WalletTxn[] = [
   { id: 'w-5', type: 'debit', amount: 386, title: 'Paid for order FH-481011', note: 'Wallet payment', at: ago(19 * DAY) },
   { id: 'w-4', type: 'credit', amount: 160, title: 'Refund for order FH-481019', note: 'Damaged item', at: ago(12 * DAY) },

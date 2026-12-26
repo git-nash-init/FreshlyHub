@@ -2,7 +2,8 @@
 
 import { ORDER_STATUS_LABEL, formatDateTime, getStore, isActiveOrder, type Order } from '@freshlyhub/core';
 import { Button, ButtonLink, Card, Notice, Skeleton } from '@freshlyhub/ui-web';
-import { MAP_HOME, MAP_STORE, MapPreview, routePoint } from './MapPreview';
+import { useMemo } from 'react';
+import { MAP_HOME, MAP_STORE, MapPreview, planMapRide } from './MapPreview';
 import { OrderScaffold, OrderTimeline, RiderCard, canRate, getRider, useReorder } from './order-parts';
 import { BackLink, HeaderSkeleton, useNow } from './shared';
 import { STATUS_DETAIL, getTracking } from './tracking';
@@ -108,8 +109,10 @@ function Track({ order }: { order: Order }) {
   const now = useNow(1000);
   const active = isActiveOrder(order.status);
   const store = getStore(order.storeId);
-  const { riderProgress } = active ? getTracking(order, now) : { riderProgress: undefined };
-  const rider = riderProgress !== undefined ? routePoint(MAP_STORE, MAP_HOME, riderProgress) : undefined;
+  const { riderProgress, ride } = active ? getTracking(order, now) : { riderProgress: undefined, ride: undefined };
+  // Until the rider leaves, the plan only draws the route; 45 seconds is the length of a ride in the demo.
+  const rideSeconds = ride?.seconds ?? 45;
+  const plan = useMemo(() => planMapRide(MAP_STORE, MAP_HOME, rideSeconds), [rideSeconds]);
   const cancelled = order.status === 'cancelled';
   const mapLabel = cancelled
     ? 'Map preview of the delivery area. This order was cancelled.'
@@ -129,7 +132,8 @@ function Track({ order }: { order: Order }) {
         <MapPreview
           store={MAP_STORE}
           pin={MAP_HOME}
-          rider={rider}
+          plan={plan}
+          rideStartedAt={ride?.startedAt}
           route={!cancelled}
           label={mapLabel}
           className="aspect-[3/2] lg:sticky lg:top-[88px] lg:aspect-auto lg:h-[min(calc(100dvh-300px),560px)] lg:min-h-[420px]"

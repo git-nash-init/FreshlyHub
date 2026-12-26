@@ -1,6 +1,9 @@
+import type { RidePlan } from '@freshlyhub/core';
 import { useTheme } from '@freshlyhub/ui-native';
+import { useState } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
+import { RideBike } from './RideBike';
 
 export interface MapPoint {
   /** 0 to 1 across the map. */
@@ -19,6 +22,11 @@ export interface MiniMapProps {
   rider?: MapPoint;
   /** Draw the dashed route from store to pin. */
   route?: boolean;
+  /**
+   * A planned ride: the delivery bike is drawn riding it and the dashed route follows the same streets.
+   * `startedAt` is when the rider left, in milliseconds; without it the bike waits at the start.
+   */
+  ride?: { plan: RidePlan; startedAt?: number };
   radius?: number;
   style?: StyleProp<ViewStyle>;
 }
@@ -42,8 +50,11 @@ export function routePoint(store: MapPoint, pin: MapPoint, progress: number): Ma
  * A drawn map of a Guwahati neighbourhood with the Brahmaputra along the top.
  * It stands in for a live map until a maps key and backend are connected.
  */
-export function MiniMap({ height = 200, pin, store, rider, route, radius = 14, style }: MiniMapProps) {
+export function MiniMap({ height = 200, pin, store, rider, route, ride, radius = 14, style }: MiniMapProps) {
   const { colors, isDark } = useTheme();
+  const [size, setSize] = useState<{ width: number; height: number }>();
+  // The drawing is scaled to cover its box and centred, the same way the Svg below crops it.
+  const unit = size ? Math.max(size.width / W, size.height / H) : 0;
   const land = isDark ? '#1B211D' : '#EEF2EC';
   const block = isDark ? '#232A25' : '#E3E9E1';
   const road = isDark ? '#2F3732' : '#FFFFFF';
@@ -54,7 +65,12 @@ export function MiniMap({ height = 200, pin, store, rider, route, radius = 14, s
   const p = pin ? px(pin) : undefined;
   const r = rider ? px(rider) : undefined;
   return (
-    <View style={[{ height, borderRadius: radius, overflow: 'hidden', backgroundColor: land }, style]} accessibilityRole="image" accessibilityLabel="Map of the delivery area">
+    <View
+      style={[{ height, borderRadius: radius, overflow: 'hidden', backgroundColor: land }, style]}
+      accessibilityRole="image"
+      accessibilityLabel="Map of the delivery area"
+      onLayout={ride ? (event) => setSize({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height }) : undefined}
+    >
       <Svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
         <Rect width={W} height={H} fill={land} />
         {/* river */}
@@ -78,7 +94,7 @@ export function MiniMap({ height = 200, pin, store, rider, route, radius = 14, s
           <Path d="M261 133V240" strokeWidth="6" />
           <Path d="M83 133V240" strokeWidth="6" />
         </G>
-        {route && s && p ? <Path d={`M${s.x} ${s.y}H${p.x}V${p.y}`} stroke={colors.ink} strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" fill="none" /> : null}
+        {route && s && p ? <Path d={ride ? ride.plan.route.d : `M${s.x} ${s.y}H${p.x}V${p.y}`} stroke={colors.ink} strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" fill="none" /> : null}
         {s ? (
           <G>
             <Circle cx={s.x} cy={s.y} r="11" fill={colors.ink} />
@@ -99,6 +115,9 @@ export function MiniMap({ height = 200, pin, store, rider, route, radius = 14, s
           </G>
         ) : null}
       </Svg>
+      {ride && size ? (
+        <RideBike plan={ride.plan} startedAt={ride.startedAt} unit={unit} offsetX={(size.width - W * unit) / 2} offsetY={(size.height - H * unit) / 2} haloColor={colors.primary} />
+      ) : null}
     </View>
   );
 }

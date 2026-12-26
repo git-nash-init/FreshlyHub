@@ -1,24 +1,33 @@
-import { ORDER_STATUS_LABEL, formatDateTime, formatPrice, getStore, isActiveOrder, pluralize, useOrder, type Order } from '@freshlyhub/core';
+import { ORDER_STATUS_LABEL, formatDateTime, formatPrice, getStore, isActiveOrder, isSeedOrder, pluralize, useOrder, type Order } from '@freshlyhub/core';
 import { Button, Card, Icon, IconButton, ListRow, Row, Screen, Text, Timeline, layout, radius, shadow, spacing, useTheme } from '@freshlyhub/ui-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { BackHandler, View } from 'react-native';
-import { STORE_POINT, trackingPin } from '@/components/buy/geo';
-import { MiniMap, routePoint } from '@/components/MiniMap';
+import { STORE_POINT, planTrackingRide, trackingPin } from '@/components/buy/geo';
+import { MiniMap } from '@/components/MiniMap';
 import { DeliveryCodeCard, OrderMissing, RiderCard, useNow, useReorder } from '@/components/orders/OrderParts';
 import { buildTimeline, canCancel, cancelRefundAmount, riderFor, statusLine } from '@/components/orders/orderMeta';
 
 /** How long the demo keeps an order "on the way" (see useOrderSimulation). The rider crosses the map in this time. */
 const RIDE_MS = 45000;
 
+/** Minutes of the promised time that are spent riding. */
+const rideMinutes = (order: Order) => Math.max(2, Math.round(order.etaMin * 0.6));
+
+/**
+ * How long the ride from the store takes. Orders placed in the app are delivered by the demo simulation
+ * 45 seconds after the rider leaves. The sample orders are not moved, so their ride takes the minutes their ETA promises.
+ */
+const rideMs = (order: Order) => (isSeedOrder(order.id) ? rideMinutes(order) * 60000 : RIDE_MS);
+
 /** Where the rider is along the route (0 to 1) and how many minutes are left. */
 function progressOf(order: Order, now: number): { progress: number; minutes: number } {
-  const rideMin = Math.max(2, Math.round(order.etaMin * 0.6));
+  const rideMin = rideMinutes(order);
   if (order.status === 'out_for_delivery') {
     const leftAt = order.timeline.find((entry) => entry.status === 'out_for_delivery')?.at;
     // Never quite arrives on the map until the order is marked delivered.
-    const progress = leftAt ? Math.max(0, Math.min(0.94, (now - new Date(leftAt).getTime()) / RIDE_MS)) : 0;
+    const progress = leftAt ? Math.max(0, Math.min(0.94, (now - new Date(leftAt).getTime()) / rideMs(order))) : 0;
     return { progress, minutes: Math.max(1, Math.ceil((1 - progress) * rideMin)) };
   }
   if (order.status === 'delivered') return { progress: 1, minutes: 0 };
@@ -95,8 +104,7 @@ export default function TrackOrderScreen() {
     );
   }
 
-  const { progress, minutes } = progressOf(order, now);
-  const pin = trackingPin(order.address);
+  const { minutes } = progressOf(order, now);
   const rider = riderFor(order);
   const store = getStore(order.storeId);
   const onTheWay = order.status === 'out_for_delivery';
@@ -105,7 +113,7 @@ export default function TrackOrderScreen() {
   return (
     <Screen title="Track order" subtitle={order.number} onBack={leave} right={help}>
       <View>
-        <MiniMap height={300} radius={0} store={STORE_POINT} pin={pin} rider={routePoint(STORE_POINT, pin, progress)} route />
+        <RideMap order={order} />
         <View style={[{ position: 'absolute', left: spacing.md, bottom: spacing.md, backgroundColor: colors.canvas, borderRadius: radius.full, paddingHorizontal: spacing.md, paddingVertical: 5 }, shadow]}>
           <Text variant="badge" color="body">
             Map preview, not live GPS
@@ -195,4 +203,14 @@ function Outcome({ icon, tone, title, body, children }: { icon: string; tone: 'g
       <View style={{ alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.base }}>{children}</View>
     </View>
   );
+}
+
+/** The map with the delivery bike. The bike waits at the store until the order leaves, then rides the route. */
+function RideMap({ order }: { order: Order }) {
+  const { lat, lng } = order.address;
+  const pin = useMemo(() => trackingPin({ lat, lng }), [lat, lng]);
+  const seconds = rideMs(order) / 1000;
+  const plan = useMemo(() => planTrackingRide(STORE_POINT, pin, seconds), [pin, seconds]);
+  const leftAt = order.status === 'out_for_delivery' ? order.timeline.find((entry) => entry.status === 'out_for_delivery')?.at : undefined;
+  return <MiniMap height={300} radius={0} store={STORE_POINT} pin={pin} route ride={{ plan, startedAt: leftAt ? new Date(leftAt).getTime() : undefined }} />;
 }

@@ -3,6 +3,7 @@ export * from './data/catalog';
 export * from './data/content';
 export * from './data/seed';
 export * from './utils/format';
+export * from './utils/ride';
 export * from './utils/pricing';
 export * from './store/storage';
 export * from './store/customer';
