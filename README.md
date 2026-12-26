@@ -96,6 +96,12 @@ externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=240" } }
 
 `npx expo prebuild --clean` regenerates the `android` folder and removes both lines, so add them again after it.
 
+Gradle only notices changes inside the app's own folder. After a change that touches only `packages/`, a rebuild reports success but reuses the old app code. Force the code bundle to refresh:
+
+```powershell
+.\gradlew.bat :app:createBundleReleaseJsAndAssets --rerun assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+```
+
 Copies of the APKs built on this machine are kept in `builds/` (`FreshlyHub-customer-2.0.0.apk` and `FreshlyHub-partner-2.0.0.apk`). The folder is ignored by git.
 
 On a machine with a small system drive, set `GRADLE_USER_HOME` to a folder on another drive before building. The Gradle cache and the build output take several gigabytes.
