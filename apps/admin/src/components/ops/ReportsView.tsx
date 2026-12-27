@@ -90,7 +90,7 @@ function SalesReport({ period }: { period: Period }) {
   ];
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Revenue (GMV)" value={wholeRupees(current.revenue)} change={change(current.revenue, previous.revenue)} hint={compare} />
         <StatCard label="Orders" value={count(current.orders)} change={change(current.orders, previous.orders)} hint={compare} />
         <StatCard label="Average order value" value={wholeRupees(current.aov)} change={change(current.aov, previous.aov)} hint={compare} />
@@ -138,7 +138,7 @@ function ProductsReport({ period }: { period: Period }) {
   ];
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Units sold" value={count(units)} hint={`In ${period.noun}`} />
         <StatCard label="Products sold" value={count(sales.length)} hint="Products with at least one sale" />
         <StatCard label="Top product" value={sales[0]?.product.name ?? 'None yet'} hint={sales[0] ? `${wholeRupees(sales[0].revenue)} from ${count(sales[0].units)} units` : undefined} />
@@ -183,7 +183,7 @@ function DeliveryReport({ period }: { period: Period }) {
   ];
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Average delivery time" value={minutes(current.avgDeliveryMin)} change={change(current.avgDeliveryMin, previous.avgDeliveryMin, false)} hint={compare} />
         <StatCard label="Delivered on time" value={`${onTimePct(current.avgDeliveryMin)}%`} change={change(onTimePct(current.avgDeliveryMin), onTimePct(previous.avgDeliveryMin))} hint={compare} />
         <StatCard label="Deliveries" value={count(current.orders)} change={change(current.orders, previous.orders)} hint={compare} />
@@ -231,7 +231,7 @@ function CustomersReport({ period }: { period: Period }) {
   ];
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="New customers" value={count(current.newCustomers)} change={change(current.newCustomers, previous.newCustomers)} hint={compare} />
         <StatCard label="New customers per day" value={count(current.newCustomers / days.length)} hint={`Average in ${noun}`} />
         <StatCard label="Repeat customers" value={customers.length ? percent(repeat / customers.length) : 'None yet'} hint={`${repeat} of ${customers.length} profiles have ordered more than once`} />

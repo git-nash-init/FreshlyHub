@@ -156,7 +156,7 @@ export function CustomerDetailView({ id }: { id: string }) {
         </Notice>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Orders" value={String(customer.orders)} hint={customer.lastOrderAt ? `Last order ${timeAgo(customer.lastOrderAt, new Date(now)).toLowerCase()}` : 'No orders yet'} />
         <StatCard label="Total spent" value={formatPrice(customer.spend)} hint="Across all delivered orders" />
         <StatCard label="Average order value" value={customer.orders ? formatPrice(Math.round(customer.spend / customer.orders)) : formatPrice(0)} hint="Total spent divided by orders" />

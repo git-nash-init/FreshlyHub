@@ -117,8 +117,9 @@ export function ReviewsView() {
     {
       key: 'review',
       header: 'Review',
+      mobile: 'full',
       cell: (r) => (
-        <span className="block min-w-[14rem] max-w-md">
+        <span className="block max-w-md md:min-w-[14rem]">
           <span className="block text-body">{r.comment}</span>
           {r.storeReply ? <span className="mt-1 block border-l-2 border-hairline pl-2 text-caption-sm text-muted">FreshlyHub replied: {r.storeReply}</span> : null}
         </span>
@@ -167,7 +168,7 @@ export function ReviewsView() {
   return (
     <>
       <PageHeader title="Reviews" description="Product reviews from customers. Reviews without a reply come first, lowest rating at the top." />
-      <div className="mb-4 grid gap-4 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard label="Waiting for a reply" value={String(reviews.filter(needsReply).length)} hint="Published with no public reply" />
         <StatCard label="Average rating" value={reviews.length ? average.toFixed(1) : 'None yet'} hint={`Across ${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`} />
         <StatCard label="Hidden" value={String(reviews.filter((r) => r.status === 'hidden').length)} hint="Not shown on product pages" />

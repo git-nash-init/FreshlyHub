@@ -71,7 +71,7 @@ export function RefundsView() {
   return (
     <>
       <PageHeader title="Refunds" description="Refund requests raised by customers from their order page. Pending requests come first." />
-      <div className="mb-4 grid gap-4 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard label="Pending requests" value={String(pending.length)} hint={pending.length ? `${formatPrice(pending.reduce((s, o) => s + o.refund.amount, 0))} waiting for a decision` : 'Nothing waiting'} />
         <StatCard label="Refunded" value={formatPrice(refunded.reduce((s, o) => s + o.refund.amount, 0))} hint={`Across ${pluralize(refunded.length, 'request')}`} />
         <StatCard label="Rejected" value={String(requests.filter((o) => o.refund.status === 'rejected').length)} hint="Closed without a refund" />

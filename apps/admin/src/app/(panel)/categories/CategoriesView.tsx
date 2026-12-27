@@ -179,12 +179,12 @@ export function CategoriesView() {
           <EmptyState icon={<SquaresFour />} title="No categories yet" body="Add a category before adding products. Products cannot be saved without one." action={<Button onClick={() => setEditing('new')}>Add category</Button>} />
         ) : (
           <>
-          <div className="flex flex-wrap items-center gap-3 border-b border-hairline px-5 py-3">
-            <TextField className="w-full max-w-xs" label="Search categories" hideLabel type="search" placeholder="Search categories and subcategories" prefix={<MagnifyingGlass className="size-4" aria-hidden="true" />} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <div className="flex flex-wrap items-center gap-3 border-b border-hairline px-4 py-3 md:px-5">
+            <TextField className="w-full md:max-w-xs" label="Search categories" hideLabel type="search" placeholder="Search categories and subcategories" prefix={<MagnifyingGlass className="size-4" aria-hidden="true" />} value={query} onChange={(e) => setQuery(e.target.value)} />
             {q ? <span className="text-caption text-muted">Reordering is paused while a search is active.</span> : null}
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-body-sm" aria-label="Categories">
+            <table className="fh-stack w-full min-w-[640px] border-collapse text-left text-body-sm" aria-label="Categories">
               <thead>
                 <tr className="border-b border-hairline text-caption text-muted">
                   <th scope="col" className="w-24 px-5 py-3 font-medium">
@@ -211,7 +211,7 @@ export function CategoriesView() {
                   return (
                     <Fragment key={category.id}>
                       <tr className={cn('border-b border-hairline-soft', open && 'bg-surface-soft')}>
-                        <td className="px-5 py-3 align-middle">
+                        <td data-label="Order" className="px-5 py-3 align-middle">
                           <span className="inline-flex items-center gap-1">
                             <span className="tabular w-5 text-caption text-muted">{index + 1}</span>
                             <IconButton label={`Move ${category.name} up`} size="sm" disabled={index === 0 || !!q} onClick={() => move(index, -1)}>
@@ -222,8 +222,8 @@ export function CategoriesView() {
                             </IconButton>
                           </span>
                         </td>
-                        <td className="px-5 py-3 align-middle">
-                          <button type="button" aria-expanded={open} aria-controls={`subs-${category.id}`} onClick={() => toggle(category.id)} className="flex items-center gap-3 rounded-sm text-left">
+                        <td data-cell="title" className="px-5 py-3 align-middle">
+                          <button type="button" aria-expanded={open} aria-controls={`subs-${category.id}`} onClick={() => toggle(category.id)} className="flex w-full items-center gap-3 rounded-sm text-left">
                             {open ? <CaretDown className="size-4 shrink-0 text-muted" aria-hidden="true" /> : <CaretRight className="size-4 shrink-0 text-muted" aria-hidden="true" />}
                             <Thumb imageKey={category.image} categoryId={category.id} />
                             <span className="min-w-0">
@@ -235,17 +235,17 @@ export function CategoriesView() {
                             </span>
                           </button>
                         </td>
-                        <td className="tabular px-5 py-3 text-right align-middle text-body">{category.subcategories.length}</td>
-                        <td className="tabular px-5 py-3 text-right align-middle text-body">
+                        <td data-label="Subcategories" className="tabular px-5 py-3 text-right align-middle text-body">{category.subcategories.length}</td>
+                        <td data-label="Products" className="tabular px-5 py-3 text-right align-middle text-body">
                           {total > 0 ? (
-                            <Link href={`/products?category=${encodeURIComponent(category.id)}`} className="underline underline-offset-2 hover:text-ink" aria-label={`${pluralize(total, 'product')} in ${category.name}`}>
+                            <Link href={`/products?category=${encodeURIComponent(category.id)}`} className="inline-block underline underline-offset-2 hover:text-ink pointer-coarse:-m-2.5 pointer-coarse:p-2.5" aria-label={`${pluralize(total, 'product')} in ${category.name}`}>
                               {total}
                             </Link>
                           ) : (
                             0
                           )}
                         </td>
-                        <td className="px-5 py-3 text-right align-middle">
+                        <td data-cell="actions" className="px-5 py-3 text-right align-middle">
                           <span className="inline-flex items-center gap-0.5">
                             <IconButton label={`Edit ${category.name}`} size="sm" onClick={() => setEditing(category)}>
                               <PencilSimple className="size-4" />
@@ -259,7 +259,7 @@ export function CategoriesView() {
                       {open ? (
                         <tr id={`subs-${category.id}`} className="border-b border-hairline-soft bg-surface-soft">
                           <td />
-                          <td colSpan={4} className="px-5 pb-4 pt-0">
+                          <td colSpan={4} data-cell="full" className="px-5 pb-4 pt-0">
                             <ul className="grid gap-1.5 border-l-2 border-hairline pl-4 sm:grid-cols-2">
                               {category.subcategories.map((sub) => (
                                 <li key={sub.id} className="flex items-baseline justify-between gap-3 text-body-sm text-body">

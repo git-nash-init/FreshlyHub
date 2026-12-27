@@ -6,6 +6,7 @@ import { RiderApplicationForm } from '@/components/site/forms/RiderApplicationFo
 import { PageIntro } from '@/components/site/PageIntro';
 import { RIDER_PAY } from '@/components/site/riderPay';
 import { Steps } from '@/components/site/Steps';
+import { PartnerAppDownload } from '@/components/site/StoreBadges';
 import { CONTAINER, H2, LEAD, SECTION, TEXT_LINK, cx } from '@/components/site/ui';
 
 export const metadata: Metadata = {
@@ -37,9 +38,12 @@ export default function DeliverPage() {
         title="Deliver with FreshlyHub"
         lead="Ride in your own part of Guwahati, on the hours you choose. You are paid for every delivery, you keep your tips, and the money reaches your bank each week."
       >
-        <ButtonLink href="#apply" size="lg" className="max-sm:w-full">
-          Apply to deliver
-        </ButtonLink>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+          <ButtonLink href="#apply" size="lg" className="max-sm:w-full sm:h-auto sm:min-h-[56px]">
+            Apply to deliver
+          </ButtonLink>
+          <PartnerAppDownload className="w-full sm:w-auto" />
+        </div>
       </PageIntro>
 
       <section aria-labelledby="pay-title" className="border-y border-hairline bg-surface-soft">
@@ -92,7 +96,7 @@ export default function DeliverPage() {
               { title: 'Apply below', body: 'It takes two minutes. We call you within two working days.' },
               { title: 'Bring your documents to a hub', body: 'Zoo Road or Beltola, whichever is closer. We check your papers while you wait, usually in under half an hour.' },
               { title: 'Ride one shift with a senior rider', body: 'You learn the pickup counters, the delivery code and how cash orders are settled. You are paid for the deliveries you make on this shift.' },
-              { title: 'Go online', body: 'Open the rider app, switch to online, and orders near you start coming in. Your bag and rain cover are handed over at the hub.' },
+              { title: 'Go online', body: 'Open the partner app, switch to online, and orders near you start coming in. Your bag and rain cover are handed over at the hub.' },
             ]}
           />
         </div>

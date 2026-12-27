@@ -78,7 +78,7 @@ export function BrandsView() {
       sortValue: (b) => countOf(b.id),
       cell: (b) =>
         countOf(b.id) > 0 ? (
-          <Link href={`/products?brand=${encodeURIComponent(b.id)}`} className="underline underline-offset-2 hover:text-ink" aria-label={`${pluralize(countOf(b.id), 'product')} from ${b.name}`}>
+          <Link href={`/products?brand=${encodeURIComponent(b.id)}`} className="inline-block underline underline-offset-2 hover:text-ink pointer-coarse:-m-2.5 pointer-coarse:p-2.5" aria-label={`${pluralize(countOf(b.id), 'product')} from ${b.name}`}>
             {countOf(b.id)}
           </Link>
         ) : (

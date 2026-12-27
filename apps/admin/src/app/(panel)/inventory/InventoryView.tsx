@@ -151,8 +151,8 @@ export function InventoryView({ initialStore }: { initialStore?: string }) {
           pageSize={15}
           toolbar={
             <>
-              <TextField className="w-full max-w-xs" label="Search stock" hideLabel type="search" placeholder="Search products or pack sizes" prefix={<MagnifyingGlass className="size-4" aria-hidden="true" />} value={query} onChange={(e) => setQuery(e.target.value)} />
-              <span className="tabular ml-auto text-caption text-muted">
+              <TextField className="col-span-2 w-full md:max-w-xs" label="Search stock" hideLabel type="search" placeholder="Search products or pack sizes" prefix={<MagnifyingGlass className="size-4" aria-hidden="true" />} value={query} onChange={(e) => setQuery(e.target.value)} />
+              <span className="tabular col-span-2 text-caption text-muted md:ml-auto">
                 {lines.length} {lines.length === 1 ? 'row' : 'rows'}
               </span>
             </>

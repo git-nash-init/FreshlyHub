@@ -148,7 +148,7 @@ export function DashboardView() {
         <p className="text-caption-sm text-muted">Figures below cover {RANGE_NOUN[range]}. Changes are shown {compare}.</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Orders" value={count(cur.orders)} change={change(cur.orders, prev.orders)} hint={compare} icon={<Receipt className="size-4" />} />
         <StatCard label="Revenue (GMV)" value={wholeRupees(cur.revenue)} change={change(cur.revenue, prev.revenue)} hint={compare} icon={<CurrencyInr className="size-4" />} />
         <StatCard label="Average order value" value={wholeRupees(cur.aov)} change={change(cur.aov, prev.aov)} hint={compare} icon={<Basket className="size-4" />} />

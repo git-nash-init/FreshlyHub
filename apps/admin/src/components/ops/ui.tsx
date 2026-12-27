@@ -13,7 +13,7 @@ export function SegmentedControl<T extends string>({ label, value, onChange, opt
       {options.map((option) => {
         const active = option.value === value;
         return (
-          <button key={option.value} type="button" aria-pressed={active} onClick={() => onChange(option.value)} className={cn('h-8 rounded-[6px] px-3 text-caption transition-colors', active ? 'bg-ink font-semibold text-canvas' : 'text-body hover:bg-surface-soft hover:text-ink')}>
+          <button key={option.value} type="button" aria-pressed={active} onClick={() => onChange(option.value)} className={cn('h-8 rounded-[6px] px-3 text-caption pointer-coarse:h-10 pointer-coarse:px-3.5 transition-colors', active ? 'bg-ink font-semibold text-canvas' : 'text-body hover:bg-surface-soft hover:text-ink')}>
             {option.label}
           </button>
         );
@@ -84,13 +84,13 @@ export interface SimpleColumn<T> {
   hideBelow?: 'sm' | 'md' | 'lg';
 }
 
-/** Short, unpaginated table for panels that show a handful of rows. It scrolls sideways inside its panel. */
+/** Short, unpaginated table for panels that show a handful of rows. On phones each row is a card. */
 export function SimpleTable<T>({ rows, columns, rowKey, label, empty, minWidth = 480 }: { rows: T[]; columns: SimpleColumn<T>[]; rowKey: (row: T) => string; label: string; empty: ReactNode; minWidth?: number }) {
   if (rows.length === 0) return <div className="px-5 py-10 text-center text-body-sm text-muted">{empty}</div>;
   const hide = (c: SimpleColumn<T>) => (c.hideBelow === 'sm' ? 'hidden sm:table-cell' : c.hideBelow === 'md' ? 'hidden md:table-cell' : c.hideBelow === 'lg' ? 'hidden lg:table-cell' : '');
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-left text-body-sm" style={{ minWidth }} aria-label={label}>
+      <table className="fh-stack w-full border-collapse text-left text-body-sm" style={{ minWidth }} aria-label={label}>
         <thead>
           <tr className="border-b border-hairline text-caption text-muted">
             {columns.map((c) => (
@@ -103,8 +103,8 @@ export function SimpleTable<T>({ rows, columns, rowKey, label, empty, minWidth =
         <tbody>
           {rows.map((row) => (
             <tr key={rowKey(row)} className="border-b border-hairline-soft last:border-0">
-              {columns.map((c) => (
-                <td key={c.key} className={cn('px-5 py-2.5 align-middle text-body', c.align === 'right' && 'tabular text-right', hide(c))}>
+              {columns.map((c, i) => (
+                <td key={c.key} data-label={c.header} data-cell={i === 0 ? 'title' : /^(actions?)?$/i.test(c.header.trim()) ? 'actions' : undefined} className={cn('px-5 py-2.5 align-middle text-body', c.align === 'right' && 'tabular text-right', hide(c))}>
                   {c.cell(row)}
                 </td>
               ))}
@@ -119,7 +119,7 @@ export function SimpleTable<T>({ rows, columns, rowKey, label, empty, minWidth =
 /** Text link styled for use inside tables and panels. */
 export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cn('font-semibold text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink', className)}>
+    <Link href={href} className={cn('font-semibold text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink pointer-coarse:-my-2.5 pointer-coarse:inline-block pointer-coarse:py-2.5', className)}>
       {children}
     </Link>
   );

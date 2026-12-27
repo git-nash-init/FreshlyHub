@@ -9,10 +9,11 @@ import { Journey, type JourneyAisle } from '@/components/landing/Journey';
 import { CATEGORIES, COUPONS, DEFAULT_SETTINGS, FAQS, PRODUCTS, SERVICE_AREAS, STORES, formatPrice, getProduct, getStore } from '@/components/site/data';
 import { FaqItem } from '@/components/site/FaqItem';
 import { OrderPreview } from '@/components/site/OrderPreview';
-import { QrPlaceholder } from '@/components/site/QrPlaceholder';
+import { APP_DOWNLOADS } from '@/components/site/appDownloads';
+import { QrCode } from '@/components/site/QrCode';
 import { SourceList } from '@/components/site/SourceList';
 import { Steps } from '@/components/site/Steps';
-import { StoreBadges } from '@/components/site/StoreBadges';
+import { PartnerAppDownload, StoreBadges } from '@/components/site/StoreBadges';
 import { CONTAINER, H1, H2, H3, LEAD, SECTION, TEXT_LINK, cx, formatClock } from '@/components/site/ui';
 
 export const metadata: Metadata = {
@@ -265,15 +266,15 @@ export default function HomePage() {
         <div className={cx(CONTAINER, SECTION, 'grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] lg:gap-20')}>
           <div className="max-w-[560px]">
             <h2 id="app-title" className={H2}>
-              The apps are in testing
+              Get the app on Android
             </h2>
-            <p className={cx(LEAD, 'mt-3')}>FreshlyHub for Android and iPhone is on its way, with order updates as notifications and quicker reorders. Until then, everything works right here in your browser.</p>
+            <p className={cx(LEAD, 'mt-3')}>Order updates as notifications, and your usual order back in the cart in two taps. The Android app installs today as a test build; the iPhone app is on its way. Everything also works right here in your browser.</p>
             <StoreBadges className="mt-6" />
             <Link href="/download" className={cx(TEXT_LINK, 'mt-4 inline-flex min-h-11 items-center')}>
-              Tell me when the app is out
+              How to install it
             </Link>
           </div>
-          <QrPlaceholder className="max-md:hidden" />
+          <QrCode value={APP_DOWNLOADS.page} label="QR code that opens the FreshlyHub app download page" caption="Scan to open the download page on your phone." className="max-md:hidden" />
         </div>
       </section>
 
@@ -286,9 +287,12 @@ export default function HomePage() {
             </h2>
             <p className="mt-3 max-w-[56ch] text-[17px] leading-[1.55] text-canvas/80">Deliver for FreshlyHub in your own part of the city. You are paid for every order, you keep all of your tips, and the money reaches your bank every week.</p>
           </div>
-          <ButtonLink href="/deliver" variant="secondary" size="lg" className="max-sm:w-full">
-            See how riders earn
-          </ButtonLink>
+          <div className="flex flex-col gap-3">
+            <ButtonLink href="/deliver" variant="secondary" size="lg" className="max-sm:w-full">
+              See how riders earn
+            </ButtonLink>
+            <PartnerAppDownload onDark className="w-full" />
+          </div>
         </div>
       </section>
 

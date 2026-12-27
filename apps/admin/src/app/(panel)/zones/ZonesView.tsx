@@ -137,7 +137,7 @@ export function ZonesView() {
         Zone changes on this page are a preview. There is no zones table behind the console yet, so edits stay on this page only, are lost when you leave or reload it, and never reach customers. They will save properly once the backend exists.
       </Notice>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard label="Zones delivering" value={`${active.length} of ${zones.length}`} hint={zones.length - active.length > 0 ? `${zones.length - active.length} paused in this preview` : 'All zones are active'} />
         <StatCard label="Average promised time" value={active.length > 0 ? `${avgEta} min` : 'None'} hint="Across zones that are delivering" />
         <StatCard label="Fee overrides" value={String(overrides)} hint={`Standard delivery fee is ${formatPrice(standardFee)}`} />

@@ -82,7 +82,7 @@ export function RiderDetailView({ id }: { id: string }) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Rating" value={experienced ? rider.rating.toFixed(1) : 'None yet'} hint={experienced ? 'Out of 5, from customers' : 'Shown after the first delivery'} />
         <StatCard label="Deliveries" value={count(rider.deliveries)} hint={inHand ? `${inHand} in hand right now` : 'All time'} />
         <StatCard label="On-time deliveries" value={experienced ? `${90 + (seed % 8)}%` : 'None yet'} hint="Inside the promised time, last 30 days" />

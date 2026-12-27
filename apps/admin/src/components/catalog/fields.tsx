@@ -123,7 +123,7 @@ export function Switch({ checked, onChange, label, description, disabled, hideLa
           aria-describedby={description ? `${id}-desc` : undefined}
           disabled={disabled}
           onClick={() => onChange(!checked)}
-          className={cn('relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50', checked ? 'bg-primary' : 'bg-border-strong')}
+          className={cn("relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] disabled:opacity-50", checked ? 'bg-primary' : 'bg-border-strong')}
         >
           <span aria-hidden="true" className={cn('inline-block size-5 rounded-full bg-white shadow-float transition-transform', checked ? 'translate-x-[22px]' : 'translate-x-0.5')} />
         </button>

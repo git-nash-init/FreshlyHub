@@ -47,7 +47,7 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
 const BUTTON_SIZE: Record<ButtonSize, string> = {
   lg: 'h-[52px] px-6 rounded-md text-title-md',
   md: 'h-11 px-5 rounded-sm text-title-sm',
-  sm: 'h-9 px-3.5 rounded-sm text-caption font-semibold',
+  sm: 'h-9 pointer-coarse:h-10 px-3.5 rounded-sm text-caption font-semibold',
 };
 
 export const buttonClass = (variant: ButtonVariant = 'primary', size: ButtonSize = 'md', block?: boolean, className?: string) =>
@@ -99,7 +99,7 @@ export function IconButton({ label, variant = 'plain', size = 'md', badge, class
       title={label}
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center rounded-full text-ink transition-colors disabled:opacity-40',
-        size === 'md' ? 'size-10' : 'size-8',
+        size === 'md' ? 'size-10' : 'size-8 pointer-coarse:size-10',
         variant === 'soft' && 'bg-surface-soft hover:bg-surface-strong',
         variant === 'outline' && 'border border-hairline bg-canvas hover:border-ink',
         variant === 'plain' && 'hover:bg-surface-soft',

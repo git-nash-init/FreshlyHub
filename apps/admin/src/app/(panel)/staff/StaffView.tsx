@@ -251,11 +251,11 @@ export function StaffView() {
         </Panel>
 
         <Panel title="Roles and permissions" description="What each role is meant to see and change, by area of the console." flush>
-          <div className="px-5 pt-4">
+          <div className="px-4 pt-4 md:px-5">
             <Notice tone="info">Permissions are fixed for each role in this build, and the console does not enforce them yet: every signed-in member can open every page. The table shows the access each role will have once enforcement is added.</Notice>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left text-body-sm">
+            <table className="fh-stack w-full min-w-[760px] border-collapse text-left text-body-sm">
               <caption className="sr-only">Access to each area of the console by role. Each cell says Manage, Read or No access.</caption>
               <thead>
                 <tr className="border-b border-hairline text-caption text-muted">
@@ -272,11 +272,11 @@ export function StaffView() {
               <tbody>
                 {MATRIX.map((row) => (
                   <tr key={row.area} className="border-b border-hairline-soft last:border-0">
-                    <th scope="row" className="px-5 py-2.5 text-left font-normal text-body">
+                    <th scope="row" data-cell="title" className="px-5 py-2.5 text-left font-normal text-body max-md:font-semibold max-md:text-ink">
                       {row.area}
                     </th>
                     {row.access.map((access, i) => (
-                      <td key={ROLES[i]} className="whitespace-nowrap px-3 py-2.5 text-caption">
+                      <td key={ROLES[i]} data-label={ROLE_LABELS[ROLES[i]!]} className="whitespace-nowrap px-3 py-2.5 text-caption">
                         <AccessMark access={access} />
                       </td>
                     ))}
