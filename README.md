@@ -176,6 +176,43 @@ npm run build --workspace=@freshlyhub/web
 npm run build --workspace=@freshlyhub/admin
 ```
 
+### Live sites
+
+Three Vercel projects serve the demo. Each is deployed from this computer with the Vercel CLI; none is connected to a Git repository, so a push does not redeploy them.
+
+| What | Address | Vercel project | Source |
+| --- | --- | --- | --- |
+| Website and web app | https://freshlyhub-web.vercel.app | `freshlyhub-web` (root directory `apps/web`) | this repo |
+| Admin panel | https://freshlyhub-admin.vercel.app | `freshlyhub-admin` (root directory `apps/admin`) | this repo |
+| App downloads | https://freshlyhub-demo-apps.vercel.app | `freshlyhub-demo-apps` | folder made by `scripts/build-download-site.mjs` |
+
+To redeploy the website or the admin panel, run this from the repo root with the project's ids (they are on the project's Settings page in Vercel):
+
+```powershell
+$env:VERCEL_ORG_ID='<team id>'; $env:VERCEL_PROJECT_ID='<project id>'; npx vercel deploy --prod --yes
+```
+
+To publish new APKs, build them into `builds/`, then:
+
+```powershell
+node scripts/build-download-site.mjs D:\fh-build\freshlyhub-demo-apps; Set-Location D:\fh-build\freshlyhub-demo-apps; npx vercel deploy --prod --yes
+```
+
+Notes:
+
+- **Download links.** The website's buttons point at `/latest/customer.apk` and `/latest/partner.apk` on the download site (`/latest/admin.apk` exists too). Those addresses always serve the newest build, so the website does not change when the apps do. The base address is `NEXT_PUBLIC_APP_DOWNLOAD_BASE` in [appDownloads.ts](apps/web/src/components/site/appDownloads.ts). The apps are test builds and are not on Google Play, so the button says "Download for Android".
+- **Admin panel.** The hosted panel is built with `NEXT_PUBLIC_DEMO_SIGN_IN=on` and opens straight into the demo owner account. Its data lives in each visitor's browser. It is marked not to be indexed.
+- **Linux builds in the lockfile.** npm on Windows records only the Windows build of native packages (Tailwind's engine, lightningcss, Next's compiler), and a Linux host then fails to build. After any install that rewrites `package-lock.json`, run `node scripts/lock-add-linux.mjs` to add the Linux builds back (`--check` only reports).
+
+### Admin panel on phones
+
+Below 768px the admin panel changes shape rather than shrinking:
+
+- **Lists.** A table marked `fh-stack` shows each row as a card, with the column heading in front of each value (`data-label`). `DataTable` and `SimpleTable` do this themselves; the rules are in [globals.css](apps/admin/src/app/globals.css). A column can set `mobile: 'title' | 'full' | 'actions' | 'hidden'` to choose its place in the card.
+- **Navigation.** A tab bar at the foot of the screen holds Home, Orders, Products, Partners and More. More opens the full menu. The bar steps aside while a field has focus, so the keyboard does not push it over the form.
+- **Sorting.** Column headings are hidden on phones, so each list gets a "Sort by" control above it.
+- **Touch sizes.** Small buttons grow to 40px on touch screens (`pointer-coarse:` variants in `packages/ui-web`).
+
 ### Landing page journey and site motion
 
 The home page opens with a 3D journey that follows one order as you scroll: product photos in the market,

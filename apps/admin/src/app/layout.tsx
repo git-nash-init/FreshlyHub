@@ -8,6 +8,8 @@ const figtree = Figtree({ variable: '--font-figtree', subsets: ['latin'], weight
 export const metadata: Metadata = {
   title: { default: 'FreshlyHub Admin', template: '%s | FreshlyHub Admin' },
   description: 'Operations console for FreshlyHub: orders, catalogue, delivery partners and stores.',
+  // A back-office console has no place in search results.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

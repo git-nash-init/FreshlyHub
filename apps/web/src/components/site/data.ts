@@ -11,8 +11,13 @@ export { BLOG_POSTS, FAQS, LEGAL_DOCS } from '@freshlyhub/core/src/data/content'
 export { formatDate, formatPrice } from '@freshlyhub/core/src/utils/format';
 export { DEFAULT_SETTINGS } from '@freshlyhub/core/src/utils/pricing';
 
-/** Canonical origin used by the sitemap, robots file and metadata. */
-export const SITE_URL = 'https://freshlyhub.example';
+/**
+ * Canonical origin used by the sitemap, robots file and metadata. Set NEXT_PUBLIC_SITE_URL to pin it.
+ * Without it, a Vercel build uses the project's production address, and a local build a placeholder.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://freshlyhub.example')
+).replace(/\/+$/, '');
 
 /** Placeholder contact details for the demo build. */
 export const CONTACT = {
