@@ -1,4 +1,4 @@
-import { MARK_DOT, MARK_PATHS, MARK_VIEWBOX } from '@freshlyhub/assets';
+import { MARK_PATH, MARK_VIEWBOX } from '@freshlyhub/assets';
 import { brand, type ThemeColors, type TypographyKey } from '@freshlyhub/tokens';
 import * as Haptics from 'expo-haptics';
 import { type ReactNode } from 'react';
@@ -6,7 +6,7 @@ import {
   ActivityIndicator, Platform, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextProps as RNTextProps,
   type TextStyle, type ViewProps, type ViewStyle,
 } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { Icon, type IconName } from './icons';
 import { layout, radius, shadow, spacing, type, useTheme } from './theme';
 
@@ -330,20 +330,15 @@ export function DietMark({ diet, size = 14 }: { diet: 'veg' | 'nonveg' | 'none';
 
 export interface LogoMarkProps {
   size?: number;
-  /** Leaf colour. Defaults to the brand green (brighter in dark theme). */
+  /** The mark's one colour. Defaults to the brand green (brighter in dark theme). The hub at its centre is a hole. */
   color?: string;
-  dotColor?: string;
 }
 
-export function LogoMark({ size = 32, color, dotColor = brand.turmeric }: LogoMarkProps) {
+export function LogoMark({ size = 32, color }: LogoMarkProps) {
   const { colors } = useTheme();
-  const leaf = color ?? colors.primary;
   return (
     <Svg width={size} height={size} viewBox={MARK_VIEWBOX} accessibilityLabel="FreshlyHub">
-      <Path d={MARK_PATHS.leftLeaf} fill={leaf} />
-      <Path d={MARK_PATHS.rightLeaf} fill={leaf} />
-      <Path d={MARK_PATHS.bud} fill={leaf} />
-      <Circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill={dotColor} />
+      <Path d={MARK_PATH} fill={color ?? colors.primary} fillRule="evenodd" />
     </Svg>
   );
 }

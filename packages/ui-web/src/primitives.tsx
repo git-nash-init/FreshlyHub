@@ -1,6 +1,6 @@
 'use client';
 
-import { MARK_DOT, MARK_PATHS, MARK_VIEWBOX } from '@freshlyhub/assets';
+import { MARK_PATH, MARK_VIEWBOX } from '@freshlyhub/assets';
 import Link from 'next/link';
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
@@ -8,13 +8,11 @@ import { cn } from './cn';
 
 // ---------- Brand ----------
 
-export function LogoMark({ size = 32, className, leaf = 'var(--fh-primary)', dot = '#FFC83D' }: { size?: number; className?: string; leaf?: string; dot?: string }) {
+/** The mark. `leaf` is its one colour; the hub at the centre is a hole. */
+export function LogoMark({ size = 32, className, leaf = 'var(--fh-primary)' }: { size?: number; className?: string; leaf?: string }) {
   return (
     <svg width={size} height={size} viewBox={MARK_VIEWBOX} className={className} aria-hidden="true">
-      <path d={MARK_PATHS.leftLeaf} fill={leaf} />
-      <path d={MARK_PATHS.rightLeaf} fill={leaf} />
-      <path d={MARK_PATHS.bud} fill={leaf} />
-      <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill={dot} />
+      <path d={MARK_PATH} fill={leaf} fillRule="evenodd" />
     </svg>
   );
 }

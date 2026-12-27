@@ -1,13 +1,12 @@
 /**
- * The FreshlyHub mark: two leaves and a bud rising from a turmeric dot (the hub).
- * Drawn on a 64 x 64 grid. Generated assets come from scripts/build-brand.mjs.
+ * The FreshlyHub mark: a location pin whose upper edge sweeps out into a leaf tip, with the hub as the
+ * open circle at its centre. Fresh food, from a point near you. One closed shape on a 1000 x 1000 grid;
+ * the hub is a hole, so the background shows through it.
+ * Generated assets (app icons, favicons) come from scripts/build-brand.mjs, which draws the same path.
  */
-export const MARK_VIEWBOX = '0 0 64 64';
-export const MARK_PATHS = {
-  leftLeaf: 'M29.4 45.2C15.6 44.6 6.4 33.6 7.6 17.6c13.2 1.2 22.6 11.6 21.8 27.6Z',
-  rightLeaf: 'M34.6 45.2c13.8-.6 23-11.6 21.8-27.6-13.2 1.2-22.6 11.6-21.8 27.6Z',
-  bud: 'M32 33.6c-6.2-8.4-5.6-19.8 0-28.4 5.6 8.6 6.2 20 0 28.4Z',
-} as const;
-export const MARK_DOT = { cx: 32, cy: 54.4, r: 4.8 } as const;
+export const MARK_VIEWBOX = '0 0 1000 1000';
+export const MARK_PATH =
+  'M470 900C436 900 408 882 384 846C248 650 145 575 145 445C145 265 290 120 470 120C610 120 735 118 838 100C852 98 860 108 856 122C838 255 822 355 795 455C750 620 622 725 556 846C532 882 504 900 470 900Z' +
+  'M470 290C384.4 290 315 359.4 315 445C315 530.6 384.4 600 470 600C555.6 600 625 530.6 625 445C625 359.4 555.6 290 470 290Z';
 export const BRAND_NAME = 'FreshlyHub';
 export const PARTNER_APP_NAME = 'FreshlyHub Partner';

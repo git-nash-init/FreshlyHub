@@ -241,3 +241,5 @@ Photos come from Wikimedia Commons under free licences and are credited in `docs
 ## Brand assets
 
 `node scripts/build-brand.mjs` regenerates the logo files, app icons, splash images and favicons from the mark defined in the script.
+
+The mark is a location pin with a leaf tip and the hub as a hole at its centre. It is one vector path, kept in two places that must stay identical: `MARK_PATH` in `packages/assets/src/brand.ts` (what the apps and sites draw) and in `scripts/build-brand.mjs` (what the icon files are made from). After changing it, run the script, then rebuild the Android apps; the customer and partner apps need `npx expo prebuild --platform android` first so the new icons reach the Android project. The name lockups and the brand sheet are in `packages/assets/brand` and `docs/brand`. The prompt that produced the logo is `docs/brand/logo-master-prompt.md`.

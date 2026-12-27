@@ -11,6 +11,7 @@
  *   0.72 to 0.94  on the way: a rider crosses a small city along the route
  *   0.94 to 1.00  at the door: the camera lifts to show the whole route
  */
+import { MARK_PATH } from '@freshlyhub/assets';
 import * as THREE from 'three';
 import { CHAPTERS, rideProgress } from './chapters';
 
@@ -153,20 +154,9 @@ function markTexture(): THREE.CanvasTexture {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.translate(0, 8);
-    ctx.scale(size / 64, size / 64);
+    ctx.scale(size / 1000, size / 1000);
     ctx.fillStyle = '#0C8346';
-    for (const d of [
-      'M29.4 45.2C15.6 44.6 6.4 33.6 7.6 17.6c13.2 1.2 22.6 11.6 21.8 27.6Z',
-      'M34.6 45.2c13.8-.6 23-11.6 21.8-27.6-13.2 1.2-22.6 11.6-21.8 27.6Z',
-      'M32 33.6c-6.2-8.4-5.6-19.8 0-28.4 5.6 8.6 6.2 20 0 28.4Z',
-    ]) {
-      ctx.fill(new Path2D(d));
-    }
-    ctx.fillStyle = '#FFC83D';
-    ctx.beginPath();
-    ctx.arc(32, 54.4, 4.8, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fill(new Path2D(MARK_PATH), 'evenodd');
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

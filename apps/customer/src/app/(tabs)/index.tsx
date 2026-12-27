@@ -95,7 +95,7 @@ export default function HomeScreen() {
             </View>
 
             <View style={{ alignItems: 'center', gap: spacing.xs, paddingTop: spacing.base, opacity: 0.7 }}>
-              <LogoMark size={36} color={colors.mutedSoft} dotColor={colors.mutedSoft} />
+              <LogoMark size={36} color={colors.mutedSoft} />
               <Text variant="captionSm" color="muted">
                 Packed fresh in Guwahati
               </Text>

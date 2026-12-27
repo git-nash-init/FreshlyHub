@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="800" viewBox="0 0 2400 800" fill="none">
+  <g transform="translate(11.83, 113.79) scale(0.5736)">
+    <path d="M 470.0 900.0 C 436.0 900.0 408.0 882.0 384.0 846.0 C 248.0 650.0 145.0 575.0 145.0 445.0 C 145.0 265.0 290.0 120.0 470.0 120.0 C 610.0 120.0 735.0 118.0 838.0 100.0 C 852.0 98.0 860.0 108.0 856.0 122.0 C 838.0 255.0 822.0 355.0 795.0 455.0 C 750.0 620.0 622.0 725.0 556.0 846.0 C 532.0 882.0 504.0 900.0 470.0 900.0 Z M 470.0 290.0 C 384.4 290.0 315.0 359.4 315.0 445.0 C 315.0 530.6 384.4 600.0 470.0 600.0 C 555.6 600.0 625.0 530.6 625.0 445.0 C 625.0 359.4 555.6 290.0 470.0 290.0 Z" fill="#1F2421" fill-rule="nonzero"/>
+  </g>
+  <text x="587" y="468" font-family="'Figtree', 'Lato', sans-serif" font-weight="700" font-size="200" letter-spacing="-3" fill="#1F2421">FreshlyHub <tspan font-weight="500" fill="#1F2421">Admin</tspan></text>
+</svg>

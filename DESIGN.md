@@ -229,11 +229,11 @@ Touch targets are at least 44x44. The ADD button is 34px tall with an expanded h
 
 ## Motion
 
-Motion answers actions: ADD morph (spring, 250ms), sheet open (ease-out, 280ms), cart bar entrance (slide up, 220ms), tab icon fill swap. One orchestrated moment exists: the splash, where the two leaves and bud unfold from the hub dot. Everything respects reduced motion.
+Motion answers actions: ADD morph (spring, 250ms), sheet open (ease-out, 280ms), cart bar entrance (slide up, 220ms), tab icon fill swap. One orchestrated moment exists: the splash, where the mark settles into place above the wordmark. Everything respects reduced motion.
 
 ## Brand
 
-**Mark.** Two leaves and a bud, the standard pluck of Assam tea, rising from a turmeric hub dot. It says fresh, local and delivered to a point. On Tea Leaf the leaves are white; on white they are Tea Leaf.
+**Mark.** A location pin whose upper edge sweeps out into a leaf tip, with the hub as the open circle at its centre. It says fresh, and from a point near you. It is one shape in one colour: white on Tea Leaf, Tea Leaf on white, the brighter green on ink. The hub is a hole, so the background shows through it. Each product wears the same mark on its own tile: Tea Leaf for the customer app and website, ink for the partner app, white for the admin app.
 **Wordmark.** "FreshlyHub" in Figtree 700, ink, tight tracking. No colour split inside the word.
 **Voice.** Plain and specific. "Arriving in 9 min", not "Lightning-fast delivery". Errors say what happened and what to do. No exclamation marks, no emoji.
 **Apps.** Customer: Tea Leaf icon, white mark. Delivery partner: ink icon, Tea Leaf mark. Admin: white icon, ink mark.
