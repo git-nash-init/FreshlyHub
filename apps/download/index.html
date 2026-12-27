@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>FreshlyHub 2.0 demo apps for Android</title>
-    <link rel="icon" href="icons/customer.png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%220%200%201024%201024%22%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22230%22%20fill%3D%22%230C8346%22%2F%3E%3Cg%20transform%3D%22translate(194.56%20182.272)%20scale(9.92)%22%3E%3Cpath%20d%3D%22M29.4%2045.2C15.6%2044.6%206.4%2033.6%207.6%2017.6c13.2%201.2%2022.6%2011.6%2021.8%2027.6Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M34.6%2045.2c13.8-.6%2023-11.6%2021.8-27.6-13.2%201.2-22.6%2011.6-21.8%2027.6Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M32%2033.6c-6.2-8.4-5.6-19.8%200-28.4%205.6%208.6%206.2%2020%200%2028.4Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2254.4%22%20r%3D%224.8%22%20fill%3D%22%23FFC83D%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -84,7 +84,7 @@
         gap: 14px 16px;
         align-items: center;
       }
-      .app img {
+      .logo {
         width: 64px;
         height: 64px;
         border-radius: 16px;
@@ -107,7 +107,8 @@
         justify-content: center;
         gap: 8px;
         min-height: 52px;
-        padding: 0 20px;
+        padding: 0 12px;
+        white-space: nowrap;
         border-radius: 14px;
         background: var(--leaf);
         color: var(--leaf-ink);
@@ -161,28 +162,28 @@
 
       <ul class="apps">
         <li class="app">
-          <img src="icons/customer.png" alt="" width="64" height="64" />
+          <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#0C8346"/><g transform="translate(194.56 182.272) scale(9.92)"><path d="M29.4 45.2C15.6 44.6 6.4 33.6 7.6 17.6c13.2 1.2 22.6 11.6 21.8 27.6Z" fill="#FFFFFF"/><path d="M34.6 45.2c13.8-.6 23-11.6 21.8-27.6-13.2 1.2-22.6 11.6-21.8 27.6Z" fill="#FFFFFF"/><path d="M32 33.6c-6.2-8.4-5.6-19.8 0-28.4 5.6 8.6 6.2 20 0 28.4Z" fill="#FFFFFF"/><circle cx="32" cy="54.4" r="4.8" fill="#FFC83D"/></g></svg>
           <div>
             <h3>FreshlyHub</h3>
             <p>The customer app: browse, add to cart, place an order and track the delivery.</p>
           </div>
-          <a class="get" href="FreshlyHub-customer-2.0.0.apk" download>Download the customer app <span class="size">{{customerSize}}</span></a>
+          <a class="get" href="../../builds/FreshlyHub-customer-2.0.0.apk" download="FreshlyHub-customer-2.0.0.apk">Download customer app <span class="size" data-apk="FreshlyHub-customer-2.0.0.apk">72 MB</span></a>
         </li>
         <li class="app">
-          <img src="icons/partner.png" alt="" width="64" height="64" />
+          <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#1F2421"/><g transform="translate(194.56 182.272) scale(9.92)"><path d="M29.4 45.2C15.6 44.6 6.4 33.6 7.6 17.6c13.2 1.2 22.6 11.6 21.8 27.6Z" fill="#34C27A"/><path d="M34.6 45.2c13.8-.6 23-11.6 21.8-27.6-13.2 1.2-22.6 11.6-21.8 27.6Z" fill="#34C27A"/><path d="M32 33.6c-6.2-8.4-5.6-19.8 0-28.4 5.6 8.6 6.2 20 0 28.4Z" fill="#34C27A"/><circle cx="32" cy="54.4" r="4.8" fill="#FFC83D"/></g></svg>
           <div>
             <h3>FreshlyHub Partner</h3>
             <p>The delivery partner app: go online, accept an order, pick it up and deliver it.</p>
           </div>
-          <a class="get" href="FreshlyHub-partner-2.0.0.apk" download>Download the partner app <span class="size">{{partnerSize}}</span></a>
+          <a class="get" href="../../builds/FreshlyHub-partner-2.0.0.apk" download="FreshlyHub-partner-2.0.0.apk">Download partner app <span class="size" data-apk="FreshlyHub-partner-2.0.0.apk">74 MB</span></a>
         </li>
         <li class="app">
-          <img src="icons/admin.png" alt="" width="64" height="64" />
+          <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#FFFFFF"/><g transform="translate(194.56 182.272) scale(9.92)"><path d="M29.4 45.2C15.6 44.6 6.4 33.6 7.6 17.6c13.2 1.2 22.6 11.6 21.8 27.6Z" fill="#1F2421"/><path d="M34.6 45.2c13.8-.6 23-11.6 21.8-27.6-13.2 1.2-22.6 11.6-21.8 27.6Z" fill="#1F2421"/><path d="M32 33.6c-6.2-8.4-5.6-19.8 0-28.4 5.6 8.6 6.2 20 0 28.4Z" fill="#1F2421"/><circle cx="32" cy="54.4" r="4.8" fill="#0C8346"/></g></svg>
           <div>
             <h3>FreshlyHub Admin</h3>
             <p>The admin panel: orders, products, stores, delivery partners, support and settings.</p>
           </div>
-          <a class="get" href="FreshlyHub-admin-2.0.0.apk" download>Download the admin app <span class="size">{{adminSize}}</span></a>
+          <a class="get" href="../../builds/FreshlyHub-admin-2.0.0.apk" download="FreshlyHub-admin-2.0.0.apk">Download admin app <span class="size" data-apk="FreshlyHub-admin-2.0.0.apk">10 MB</span></a>
         </li>
       </ul>
 

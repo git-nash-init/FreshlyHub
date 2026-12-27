@@ -139,13 +139,21 @@ The APK is written to `app/build/outputs/apk/release/app-release.apk`. Record pa
 
 ### Download page for the APKs
 
-`apps/download` is a one-page site with a download button for each of the three APKs.
+`apps/download` is a one-page site with a download button for each of the three APKs. The app logos are drawn inside the page, and its buttons point at the APKs in `builds/`, so the file also works when opened straight from this folder.
+
+To try it the way it will be hosted, on this computer only:
+
+```powershell
+node scripts/serve-download-site.mjs
+```
+
+Then open http://localhost:3200. To make the folder for a host:
 
 ```powershell
 node scripts/build-download-site.mjs D:\fh-build\site
 ```
 
-That copies the page, the app icons and the three APKs from `builds/` into one folder, which any static host can serve. The page is marked not to be indexed by search engines, but anyone who has the link can download the apps.
+That copies the page and the three APKs from `builds/` into one folder, which any static host can serve. The page is marked not to be indexed by search engines, but anyone who has the link can download the apps.
 
 ### iOS
 

@@ -4,6 +4,7 @@
     { "name": "customer-web", "runtimeExecutable": "npm", "runtimeArgs": ["--workspace", "@freshlyhub/customer", "run", "web", "--", "--port", "8081"], "port": 8081 },
     { "name": "rider-web", "runtimeExecutable": "npm", "runtimeArgs": ["--workspace", "@freshlyhub/rider", "run", "web", "--", "--port", "8082"], "port": 8082 },
     { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--workspace", "@freshlyhub/web", "run", "dev"], "port": 3000 },
-    { "name": "admin", "runtimeExecutable": "npm", "runtimeArgs": ["--workspace", "@freshlyhub/admin", "run", "dev"], "port": 3100 }
+    { "name": "admin", "runtimeExecutable": "npm", "runtimeArgs": ["--workspace", "@freshlyhub/admin", "run", "dev"], "port": 3100 },
+    { "name": "download", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve-download-site.mjs"], "port": 3200 }
   ]
 }
