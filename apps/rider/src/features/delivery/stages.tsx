@@ -4,6 +4,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, View } from 'react-native';
+import { LiveMap, liveMapAvailable } from '@/components/LiveMap';
 import { MiniMap, jobMapPoints, planJobRide } from '@/components/MiniMap';
 import { PhotoActions } from '@/components/PhotoActions';
 import { BigButton, CheckRow, ChoiceCard, Notice, Panel, TextLink, Thumb, TOUCH } from '@/components/ui';
@@ -123,7 +124,11 @@ export function GoToStoreStage({ job, onLeaving }: StageProps) {
         />
       }
     >
-      <MiniMap height={190} store={store} pin={pin} ride={{ plan, startedAt }} label="Map of your route to the store" />
+      {liveMapAvailable && job.storeLocation ? (
+        <LiveMap destination={job.storeLocation} destinationTitle={job.storeName} label="Map with your location and the store" />
+      ) : (
+        <MiniMap height={190} store={store} pin={pin} ride={{ plan, startedAt }} label="Map of your route to the store" />
+      )}
       <AddressCard icon="Storefront" label="Pick up from" name={job.storeName} address={job.storeAddress} destination={destination} />
       <Panel>
         <Row gap="lg" align="flex-start">
@@ -368,7 +373,11 @@ export function GoToCustomerStage({ job, onLeaving }: StageProps) {
         />
       }
     >
-      <MiniMap height={190} store={store} pin={pin} ride={{ plan, startedAt }} label="Map of your route to the customer" />
+      {liveMapAvailable && job.dropLocation ? (
+        <LiveMap destination={job.dropLocation} destinationTitle={job.customerName} label="Map with your location and the customer's pin" />
+      ) : (
+        <MiniMap height={190} store={store} pin={pin} ride={{ plan, startedAt }} label="Map of your route to the customer" />
+      )}
       <Row gap="lg" align="flex-start">
         <View>
           <Text variant="caption" color="body">
