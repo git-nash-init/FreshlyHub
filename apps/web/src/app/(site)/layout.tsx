@@ -1,19 +1,7 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { SITE_URL } from '@/components/site/data';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteMotion } from '@/components/site/SiteMotion';
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  openGraph: {
-    type: 'website',
-    siteName: 'FreshlyHub',
-    locale: 'en_IN',
-    images: [{ url: '/og-icon.png', width: 512, height: 512, alt: 'FreshlyHub' }],
-  },
-};
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (

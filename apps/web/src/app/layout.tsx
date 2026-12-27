@@ -1,13 +1,19 @@
 import { StoreHydration, ToastProvider } from '@freshlyhub/ui-web';
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
+import { SITE_URL } from '@/components/site/data';
 import './globals.css';
 
 const figtree = Figtree({ variable: '--font-figtree', subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap' });
 
 export const metadata: Metadata = {
+  // Sharing tags need full addresses; this turns /opengraph-image into one.
+  metadataBase: new URL(SITE_URL),
   title: { default: 'FreshlyHub: groceries in minutes, across Guwahati', template: '%s | FreshlyHub' },
   description: 'Fresh vegetables, fish, dairy and daily essentials from stores near you, delivered across Guwahati in minutes.',
+  // The picture itself comes from opengraph-image.tsx beside this file.
+  openGraph: { type: 'website', siteName: 'FreshlyHub', locale: 'en_IN' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
