@@ -1,5 +1,5 @@
 import { LANGUAGES, MIN_PAYOUT, formatPhone, formatPrice, useAppStore, useRiderStore } from '@freshlyhub/core';
-import { Avatar, Button, ConfirmSheet, Icon, Row, Sheet, Text, layout, spacing, useToast } from '@freshlyhub/ui-native';
+import { Avatar, Button, ConfirmSheet, Icon, Row, Sheet, Switch, Text, layout, spacing, useToast } from '@freshlyhub/ui-native';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
@@ -35,6 +35,8 @@ export default function AccountScreen() {
   const language = useAppStore((s) => s.language);
   const theme = useAppStore((s) => s.theme);
   const contacts = useLocalStore((s) => s.emergencyContacts.length);
+  const autoDirections = useLocalStore((s) => s.autoDirections);
+  const setAutoDirections = useLocalStore((s) => s.setAutoDirections);
   const [confirm, setConfirm] = useState(false);
   const [blocked, setBlocked] = useState(false);
 
@@ -111,6 +113,12 @@ export default function AccountScreen() {
         <MenuRow icon="Translate" title="Language" value={LANGUAGES.find((l) => l.code === language)?.name} onPress={() => router.push('/language')} />
         <MenuRow icon="CircleHalf" title="Appearance" value={THEME_LABEL[theme]} onPress={() => router.push('/account/appearance')} />
         <MenuRow icon="BellRinging" title="Notification settings" onPress={() => router.push('/account/notification-settings')} />
+        <MenuRow
+          icon="NavigationArrow"
+          title="Start directions automatically"
+          subtitle="Google Maps opens with directions when you head to the store or the customer"
+          trailing={<Switch value={autoDirections} onChange={setAutoDirections} label="Start directions automatically" />}
+        />
       </Group>
 
       <Group title="Help and information">

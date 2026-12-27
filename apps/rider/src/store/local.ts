@@ -38,6 +38,10 @@ interface LocalState {
   proof: Record<string, string>;
   /** Deliveries the partner could not complete, by job id. */
   undelivered: Record<string, { reason: string; at: string }>;
+  /** Start Google Maps directions without being asked when the partner heads to the store or the customer. */
+  autoDirections: boolean;
+  /** Legs that already opened directions by themselves ("job id:leg"), so coming back to the screen does not open them again. */
+  directionsOpened: Record<string, true>;
 
   setIntroSeen: () => void;
   setKycStep: (step: 'personal' | 'vehicle', done: boolean) => void;
@@ -46,6 +50,8 @@ interface LocalState {
   setNotify: (patch: Partial<NotifySettings>) => void;
   setPickup: (progress: PickupProgress) => void;
   setProof: (jobId: string, uri: string) => void;
+  setAutoDirections: (on: boolean) => void;
+  markDirectionsOpened: (key: string) => void;
   reset: () => void;
 }
 
@@ -61,6 +67,8 @@ export const useLocalStore = registerStore(
         notify: DEFAULT_NOTIFY,
         proof: {},
         undelivered: {},
+        autoDirections: true,
+        directionsOpened: {},
 
         setIntroSeen: () => set({ introSeen: true }),
         setKycStep: (step, done) => set((s) => ({ kycSteps: { ...s.kycSteps, [step]: done } })),
@@ -74,7 +82,9 @@ export const useLocalStore = registerStore(
         setNotify: (patch) => set((s) => ({ notify: { ...s.notify, ...patch } })),
         setPickup: (pickup) => set({ pickup }),
         setProof: (jobId, uri) => set((s) => ({ proof: { ...s.proof, [jobId]: uri } })),
-        reset: () => set({ kycSteps: { personal: false, vehicle: false }, emergencyContacts: [], notify: DEFAULT_NOTIFY, pickup: undefined, proof: {}, undelivered: {} }),
+        setAutoDirections: (autoDirections) => set({ autoDirections }),
+        markDirectionsOpened: (key) => set((s) => ({ directionsOpened: { ...s.directionsOpened, [key]: true } })),
+        reset: () => set({ kycSteps: { personal: false, vehicle: false }, emergencyContacts: [], notify: DEFAULT_NOTIFY, pickup: undefined, proof: {}, undelivered: {}, autoDirections: true, directionsOpened: {} }),
       }),
       { name: 'fh-rider-local', storage: jsonStorage(), skipHydration: true },
     ),

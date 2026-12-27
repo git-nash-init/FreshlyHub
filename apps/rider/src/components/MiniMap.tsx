@@ -1,4 +1,6 @@
-import { useTheme } from '@freshlyhub/ui-native';
+import { buildRoute, planRide, type RidePlan } from '@freshlyhub/core';
+import { ParkedBike, RideBike, useTheme } from '@freshlyhub/ui-native';
+import { useState } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 
@@ -15,10 +17,15 @@ export interface MiniMapProps {
   pin?: MapPoint;
   /** Store the order is collected from. */
   store?: MapPoint;
-  /** The partner's own position. */
+  /** The partner's own position while they are not riding a route: the bike is drawn standing here. */
   rider?: MapPoint;
   /** Draw the dotted route between these two points, along the streets. */
   route?: { from: MapPoint; to: MapPoint };
+  /**
+   * A planned ride (see planJobRide): the partner's bike is drawn riding it and the dotted route follows it.
+   * `startedAt` is when they set off, in milliseconds.
+   */
+  ride?: { plan: RidePlan; startedAt: number };
   /** Soft ring around the partner, for the "looking for orders" state. */
   searchRing?: boolean;
   radius?: number;
@@ -41,6 +48,21 @@ export function routePoint(from: MapPoint, to: MapPoint, progress: number): MapP
   return { x: corner.x, y: corner.y + ((to.y - corner.y) * (travelled - first)) / (second || 1) };
 }
 
+/** The bike stops this far short of the store or the pin, so it does not cover the marker. */
+const ARRIVE_GAP = 20;
+
+/**
+ * The ride between two points on the map: along the street first, then up the lane, taking `seconds`.
+ * `leaveGap` is how far along the route the bike starts, to clear a marker at the starting point.
+ */
+export function planJobRide(from: MapPoint, to: MapPoint, seconds: number, leaveGap = 0): RidePlan {
+  const a = { x: from.x * W, y: from.y * H };
+  const b = { x: to.x * W, y: to.y * H };
+  const route = buildRoute([a, { x: b.x, y: a.y }, b]);
+  const start = Math.min(leaveGap, route.length * 0.15);
+  return planRide(route, { duration: seconds, from: start, to: Math.max(start, route.length - Math.min(ARRIVE_GAP, route.length * 0.2)) });
+}
+
 /** Where a job's store and customer sit on the drawn map. Picked from the order number so each job looks different but stays stable. */
 export function jobMapPoints(orderNumber: string): { start: MapPoint; store: MapPoint; pin: MapPoint } {
   const n = Number(orderNumber.replace(/\D/g, '').slice(-2)) || 0;
@@ -56,8 +78,11 @@ export function jobMapPoints(orderNumber: string): { start: MapPoint; store: Map
  * A drawn map of a Guwahati neighbourhood with the Brahmaputra along the top.
  * It stands in for a live map until a maps key and backend are connected.
  */
-export function MiniMap({ height = 200, pin, store, rider, route, searchRing, radius = 14, label = 'Map of the delivery area', style }: MiniMapProps) {
+export function MiniMap({ height = 200, pin, store, rider, route, ride, searchRing, radius = 14, label = 'Map of the delivery area', style }: MiniMapProps) {
   const { colors, isDark } = useTheme();
+  const [size, setSize] = useState<{ width: number; height: number }>();
+  // The drawing is scaled to cover its box and centred, the same way the Svg below crops it.
+  const unit = size ? Math.max(size.width / W, size.height / H) : 0;
   // Map artwork tones. They sit under the theme colours used for every marker and line.
   const land = isDark ? '#1B211D' : '#EEF2EC';
   const block = isDark ? '#232A25' : '#E3E9E1';
@@ -71,7 +96,13 @@ export function MiniMap({ height = 200, pin, store, rider, route, searchRing, ra
   const a = route ? px(route.from) : undefined;
   const b = route ? px(route.to) : undefined;
   return (
-    <View style={[{ height, borderRadius: radius, overflow: 'hidden', backgroundColor: land }, style]} accessible accessibilityRole="image" accessibilityLabel={label}>
+    <View
+      style={[{ height, borderRadius: radius, overflow: 'hidden', backgroundColor: land }, style]}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={label}
+      onLayout={ride ? (event) => setSize({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height }) : undefined}
+    >
       <Svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
         <Rect width={W} height={H} fill={land} />
         <Path d={`M0 0H${W}V34C300 52 250 22 190 38S70 58 0 40Z`} fill={water} />
@@ -92,7 +123,11 @@ export function MiniMap({ height = 200, pin, store, rider, route, searchRing, ra
           <Path d="M261 133V240" strokeWidth="6" />
           <Path d="M83 133V240" strokeWidth="6" />
         </G>
-        {a && b ? <Path d={`M${a.x} ${a.y}H${b.x}V${b.y}`} stroke={colors.ink} strokeWidth="4" strokeDasharray="1 8" strokeLinecap="round" fill="none" /> : null}
+        {ride ? (
+          <Path d={ride.plan.route.d} stroke={colors.ink} strokeWidth="4" strokeDasharray="1 8" strokeLinecap="round" fill="none" />
+        ) : a && b ? (
+          <Path d={`M${a.x} ${a.y}H${b.x}V${b.y}`} stroke={colors.ink} strokeWidth="4" strokeDasharray="1 8" strokeLinecap="round" fill="none" />
+        ) : null}
         {s ? (
           <G>
             <Circle cx={s.x} cy={s.y} r="13" fill={colors.ink} />
@@ -111,10 +146,13 @@ export function MiniMap({ height = 200, pin, store, rider, route, searchRing, ra
             {searchRing ? <Circle cx={r.x} cy={r.y} r="44" fill={colors.primary} opacity="0.1" /> : null}
             {searchRing ? <Circle cx={r.x} cy={r.y} r="28" fill={colors.primary} opacity="0.14" /> : null}
             <Circle cx={r.x} cy={r.y} r="17" fill={colors.primary} opacity="0.22" />
-            <Circle cx={r.x} cy={r.y} r="9" fill={colors.primary} stroke={colors.canvas} strokeWidth="3" />
+            <ParkedBike x={r.x} y={r.y} />
           </G>
         ) : null}
       </Svg>
+      {ride && size ? (
+        <RideBike plan={ride.plan} startedAt={ride.startedAt} unit={unit} offsetX={(size.width - W * unit) / 2} offsetY={(size.height - H * unit) / 2} haloColor={colors.primary} />
+      ) : null}
     </View>
   );
 }

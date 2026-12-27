@@ -371,6 +371,12 @@ export type RiderJobStage =
   | 'declined'
   | 'missed';
 
+/** A place on the real map. */
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+}
+
 export interface RiderJob {
   id: ID;
   orderId: ID;
@@ -382,6 +388,10 @@ export interface RiderJob {
   customerPhone: string;
   dropAddress: string;
   dropArea: string;
+  /** Where the store is on the map. Missing on jobs saved before directions were added. */
+  storeLocation?: GeoPoint;
+  /** The pin the customer set for their address. Missing on jobs saved before directions were added. */
+  dropLocation?: GeoPoint;
   distanceKm: number;
   etaMin: number;
   payout: number;

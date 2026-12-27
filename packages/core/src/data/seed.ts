@@ -227,6 +227,8 @@ const jobFromOrder = (order: Order, stage: RiderJob['stage'], payout: number, di
     customerPhone: order.customerPhone,
     dropAddress: [order.address.line1, order.address.line2, order.address.landmark].filter(Boolean).join(', '),
     dropArea: order.address.area,
+    storeLocation: { lat: store.lat, lng: store.lng },
+    dropLocation: { lat: order.address.lat, lng: order.address.lng },
     distanceKm,
     etaMin: Math.round(distanceKm * 4 + 3),
     payout,

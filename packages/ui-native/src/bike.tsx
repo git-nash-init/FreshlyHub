@@ -2,12 +2,58 @@ import { BIKE_ART as ART, BIKE_LEAN_SHIFT, BIKE_STEER_DEGREES, rideAt, type Ride
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue } from 'react-native-reanimated';
-import Svg, { Circle, Ellipse, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 /** Size of the bike on the map: map units per drawing unit. */
 const BIKE_SCALE = 0.78;
 /** Radius of the soft ring under the bike, in map units. */
 const HALO = 17;
+
+const c = ART.colors;
+
+/** The scooter body, rider and delivery box: everything that leans together. Drawn inside an Svg. */
+function BikeBody() {
+  return (
+    <>
+      <Path d={ART.body} fill={c.body} stroke={c.outline} strokeWidth={1.2} strokeLinejoin="round" />
+      <Ellipse {...ART.headlight} fill={c.headlight} />
+      <Path d={ART.handlebar} stroke={c.tyre} strokeWidth={2.2} strokeLinecap="round" />
+      {ART.mirrors.map((m) => (
+        <Circle key={m.cx} {...m} fill={c.mirror} />
+      ))}
+      <Rect {...ART.seat} fill={c.seat} />
+      {ART.knees.map((k) => (
+        <Ellipse key={k.cx} {...k} fill={c.trousers} />
+      ))}
+      <Rect {...ART.box} fill={c.box} stroke={c.boxEdge} strokeWidth={0.9} />
+      <Path d={ART.leaves} fill={c.leaf} />
+      <Circle {...ART.seed} fill={c.seed} />
+      <Path d={ART.arms} stroke={c.jacket} strokeWidth={3.4} strokeLinecap="round" />
+      {ART.hands.map((h) => (
+        <Circle key={h.cx} {...h} fill={c.trousers} />
+      ))}
+      <Ellipse {...ART.torso} fill={c.jacket} stroke={c.jacketEdge} strokeWidth={0.6} />
+      <Circle {...ART.helmet} fill={c.helmet} stroke={c.helmetEdge} strokeWidth={0.7} />
+      <Path d={ART.visor} fill={c.visor} />
+    </>
+  );
+}
+
+/**
+ * The same scooter and rider standing still, for maps where nobody is riding yet.
+ * Drawn inside the map's own Svg: `x` and `y` are in the map's units, and the bike points up the screen.
+ */
+export function ParkedBike({ x, y }: { x: number; y: number }) {
+  return (
+    <G transform={`translate(${x} ${y}) scale(${BIKE_SCALE})`}>
+      <Ellipse cx={0} cy={1.5} rx={9.5} ry={23} fill="#000000" opacity={0.16} />
+      <Rect {...ART.rearWheel} fill={c.tyre} />
+      <Rect {...ART.frontWheel} fill={c.tyre} />
+      <BikeBody />
+      <Rect {...ART.brakeLight} fill={c.brake} opacity={0.3} />
+    </G>
+  );
+}
 
 export interface RideBikeProps {
   plan: RidePlan;
@@ -65,7 +111,6 @@ export function RideBike({ plan, startedAt, unit, offsetX, offsetY, haloColor }:
   const halo = HALO * unit;
   const left = (value: number) => (value + ART.width / 2) * u;
   const top = (value: number) => (value + ART.height / 2) * u;
-  const c = ART.colors;
 
   const moverStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: offsetX + x.value * unit - width / 2 }, { translateY: offsetY + y.value * unit - height / 2 }],
@@ -94,26 +139,7 @@ export function RideBike({ plan, startedAt, unit, offsetX, offsetY, haloColor }:
         </Animated.View>
         <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width, height }, bodyStyle]}>
           <Svg width={width} height={height} viewBox={ART.viewBox}>
-            <Path d={ART.body} fill={c.body} stroke={c.outline} strokeWidth={1.2} strokeLinejoin="round" />
-            <Ellipse {...ART.headlight} fill={c.headlight} />
-            <Path d={ART.handlebar} stroke={c.tyre} strokeWidth={2.2} strokeLinecap="round" />
-            {ART.mirrors.map((m) => (
-              <Circle key={m.cx} {...m} fill={c.mirror} />
-            ))}
-            <Rect {...ART.seat} fill={c.seat} />
-            {ART.knees.map((k) => (
-              <Ellipse key={k.cx} {...k} fill={c.trousers} />
-            ))}
-            <Rect {...ART.box} fill={c.box} stroke={c.boxEdge} strokeWidth={0.9} />
-            <Path d={ART.leaves} fill={c.leaf} />
-            <Circle {...ART.seed} fill={c.seed} />
-            <Path d={ART.arms} stroke={c.jacket} strokeWidth={3.4} strokeLinecap="round" />
-            {ART.hands.map((h) => (
-              <Circle key={h.cx} {...h} fill={c.trousers} />
-            ))}
-            <Ellipse {...ART.torso} fill={c.jacket} stroke={c.jacketEdge} strokeWidth={0.6} />
-            <Circle {...ART.helmet} fill={c.helmet} stroke={c.helmetEdge} strokeWidth={0.7} />
-            <Path d={ART.visor} fill={c.visor} />
+            <BikeBody />
           </Svg>
           <Animated.View
             style={[

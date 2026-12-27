@@ -1,9 +1,8 @@
 import type { RidePlan } from '@freshlyhub/core';
-import { useTheme } from '@freshlyhub/ui-native';
+import { RideBike, useTheme } from '@freshlyhub/ui-native';
 import { useState } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
-import { RideBike } from './RideBike';
 
 export interface MapPoint {
   /** 0 to 1 across the map. */

@@ -2,23 +2,49 @@ import { formatPrice, pluralize, useRiderStore, type RiderJob } from '@freshlyhu
 import { Badge, Button, Icon, OtpInput, Row, Sheet, Tap, Text, haptic, radius, spacing, useTheme, useToast, type IconName } from '@freshlyhub/ui-native';
 import * as Clipboard from 'expo-clipboard';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { View } from 'react-native';
-import { MiniMap, jobMapPoints, routePoint } from '@/components/MiniMap';
+import { useEffect, useMemo, useState } from 'react';
+import { Platform, View } from 'react-native';
+import { MiniMap, jobMapPoints, planJobRide } from '@/components/MiniMap';
 import { PhotoActions } from '@/components/PhotoActions';
 import { BigButton, CheckRow, ChoiceCard, Notice, Panel, TextLink, Thumb, TOUCH } from '@/components/ui';
-import { callNumber, openMaps } from '@/lib/links';
+import { callNumber, openDirections, type Destination } from '@/lib/links';
 import { useLocalStore } from '@/store/local';
 import { DeliveryScaffold, useRouteProgress, type StageProps } from './Scaffold';
 
 // ---------- Shared pieces ----------
 
-/** An address with the two things a partner does with it: open it in maps, or copy it. */
-function AddressCard({ icon, label, name, address, mapsQuery }: { icon: IconName; label: string; name: string; address: string; mapsQuery: string }) {
+const MAPS_FAILED = 'Google Maps could not be opened. Copy the address and paste it into your maps app.';
+
+/**
+ * Starts Google Maps directions by itself when the partner begins a leg of the delivery: once per job and leg,
+ * so coming back to this screen does not open them again. Off on the web, and when the partner switched it off in Account.
+ */
+function useAutoDirections(jobId: string, leg: 'store' | 'customer', destination: Destination) {
+  const toast = useToast();
+  const auto = useLocalStore((s) => s.autoDirections);
+  const { address } = destination;
+  const lat = destination.point?.lat;
+  const lng = destination.point?.lng;
+  useEffect(() => {
+    if (!auto || Platform.OS === 'web') return;
+    const key = `${jobId}:${leg}`;
+    if (useLocalStore.getState().directionsOpened[key]) return;
+    // A short pause, so the partner sees which screen they are on before Google Maps comes to the front.
+    const timer = setTimeout(async () => {
+      useLocalStore.getState().markDirectionsOpened(key);
+      const ok = await openDirections({ address, point: lat !== undefined && lng !== undefined ? { lat, lng } : undefined });
+      if (!ok) toast(MAPS_FAILED, { tone: 'error' });
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [auto, jobId, leg, address, lat, lng, toast]);
+}
+
+/** An address with the two things a partner does with it: get directions to it, or copy it. */
+function AddressCard({ icon, label, name, address, destination }: { icon: IconName; label: string; name: string; address: string; destination: Destination }) {
   const toast = useToast();
   const navigate = async () => {
-    const ok = await openMaps(mapsQuery);
-    if (!ok) toast('Maps could not be opened. Copy the address and paste it into your maps app.', { tone: 'error' });
+    const ok = await openDirections(destination);
+    if (!ok) toast(MAPS_FAILED, { tone: 'error' });
   };
   const copy = async () => {
     try {
@@ -45,6 +71,9 @@ function AddressCard({ icon, label, name, address, mapsQuery }: { icon: IconName
         </View>
       </Row>
       <Button title="Navigate" icon="NavigationArrow" variant="dark" onPress={navigate} />
+      <Text variant="caption" color="body" style={{ textAlign: 'center' }}>
+        Opens Google Maps with directions from where you are now.
+      </Text>
       <TextLink title="Copy address" icon="Copy" onPress={copy} />
     </Panel>
   );
@@ -70,10 +99,16 @@ function CashNotice({ amount }: { amount: number }) {
 
 // ---------- 1. Go to store ----------
 
+/** How long the bike on the map takes to reach the store in the demo. */
+const TO_STORE_SECONDS = 30;
+
 export function GoToStoreStage({ job, onLeaving }: StageProps) {
   const advanceJob = useRiderStore((s) => s.advanceJob);
-  const progress = useRouteProgress(30);
   const { start, store, pin } = jobMapPoints(job.orderNumber);
+  const [startedAt] = useState(() => Date.now());
+  const plan = useMemo(() => planJobRide(start, store, TO_STORE_SECONDS), [start, store]);
+  const destination: Destination = { point: job.storeLocation, address: `${job.storeName}, ${job.storeAddress}, Guwahati` };
+  useAutoDirections(job.id, 'store', destination);
   return (
     <DeliveryScaffold
       job={job}
@@ -88,8 +123,8 @@ export function GoToStoreStage({ job, onLeaving }: StageProps) {
         />
       }
     >
-      <MiniMap height={190} store={store} pin={pin} rider={routePoint(start, store, progress)} route={{ from: start, to: store }} label="Map of your route to the store" />
-      <AddressCard icon="Storefront" label="Pick up from" name={job.storeName} address={job.storeAddress} mapsQuery={`${job.storeName}, ${job.storeAddress}, Guwahati`} />
+      <MiniMap height={190} store={store} pin={pin} ride={{ plan, startedAt }} label="Map of your route to the store" />
+      <AddressCard icon="Storefront" label="Pick up from" name={job.storeName} address={job.storeAddress} destination={destination} />
       <Panel>
         <Row gap="lg" align="flex-start">
           <View style={{ flex: 1 }}>
@@ -309,8 +344,15 @@ function ContactActions({ job }: { job: RiderJob }) {
 
 export function GoToCustomerStage({ job, onLeaving }: StageProps) {
   const advanceJob = useRiderStore((s) => s.advanceJob);
-  const progress = useRouteProgress(Math.max(30, job.etaMin * 4));
+  const seconds = Math.max(30, job.etaMin * 4);
+  const progress = useRouteProgress(seconds);
   const { store, pin } = jobMapPoints(job.orderNumber);
+  const [startedAt] = useState(() => Date.now());
+  // The bike sets off just clear of the store marker.
+  const plan = useMemo(() => planJobRide(store, pin, seconds, 16), [store, pin, seconds]);
+  // The pin the customer set for their address; the written address is the fallback.
+  const destination: Destination = { point: job.dropLocation, address: `${job.dropAddress}, ${job.dropArea}, Guwahati` };
+  useAutoDirections(job.id, 'customer', destination);
   const minutesLeft = Math.max(1, Math.round(job.etaMin * (1 - progress)));
   return (
     <DeliveryScaffold
@@ -326,7 +368,7 @@ export function GoToCustomerStage({ job, onLeaving }: StageProps) {
         />
       }
     >
-      <MiniMap height={190} store={store} pin={pin} rider={routePoint(store, pin, progress)} route={{ from: store, to: pin }} label="Map of your route to the customer" />
+      <MiniMap height={190} store={store} pin={pin} ride={{ plan, startedAt }} label="Map of your route to the customer" />
       <Row gap="lg" align="flex-start">
         <View>
           <Text variant="caption" color="body">
@@ -345,7 +387,7 @@ export function GoToCustomerStage({ job, onLeaving }: StageProps) {
           </Text>
         </View>
       </Row>
-      <AddressCard icon="MapPin" label="Deliver to" name={job.customerName} address={job.dropAddress} mapsQuery={`${job.dropAddress}, ${job.dropArea}, Guwahati`} />
+      <AddressCard icon="MapPin" label="Deliver to" name={job.customerName} address={job.dropAddress} destination={destination} />
       <ContactActions job={job} />
       <Panel style={{ gap: spacing.sm }}>
         <Text variant="titleMd" accessibilityRole="header">
