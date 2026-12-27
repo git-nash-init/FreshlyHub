@@ -178,7 +178,7 @@ npm run build --workspace=@freshlyhub/admin
 
 ### Live sites
 
-Three Vercel projects serve the demo. Each is deployed from this computer with the Vercel CLI; none is connected to a Git repository, so a push does not redeploy them.
+Three Vercel projects serve the demo. The website and the admin panel are connected to the GitHub repository `git-nash-init/FreshlyHub`: a push to `fresh-start` redeploys both to production, and a push to any other branch makes a preview deployment. The download site is not in the repository (the APKs are too large for Git) and is published from this computer.
 
 | What | Address | Vercel project | Source |
 | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ Three Vercel projects serve the demo. Each is deployed from this computer with t
 | Admin panel | https://freshlyhub-admin.vercel.app | `freshlyhub-admin` (root directory `apps/admin`) | this repo |
 | App downloads | https://freshlyhub-demo-apps.vercel.app | `freshlyhub-demo-apps` | folder made by `scripts/build-download-site.mjs` |
 
-To redeploy the website or the admin panel, run this from the repo root with the project's ids (they are on the project's Settings page in Vercel):
+To redeploy the website or the admin panel, push to `fresh-start`. The production branch is set per project in Vercel under Settings, Environments, Production. To deploy without a push, run this from the repo root with the project's ids (they are on the project's Settings page in Vercel):
 
 ```powershell
 $env:VERCEL_ORG_ID='<team id>'; $env:VERCEL_PROJECT_ID='<project id>'; npx vercel deploy --prod --yes
