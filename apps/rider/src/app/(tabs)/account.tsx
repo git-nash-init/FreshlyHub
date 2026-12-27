@@ -1,5 +1,5 @@
 import { LANGUAGES, MIN_PAYOUT, formatPhone, formatPrice, useAppStore, useRiderStore } from '@freshlyhub/core';
-import { Avatar, Button, ConfirmSheet, Icon, Row, Sheet, Switch, Text, layout, spacing, useToast } from '@freshlyhub/ui-native';
+import { Avatar, Button, ConfirmSheet, Icon, Row, Sheet, Switch, Text, ThemeToggle, layout, spacing, useToast } from '@freshlyhub/ui-native';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
@@ -49,7 +49,7 @@ export default function AccountScreen() {
   const docsValue = toAdd > 0 ? `${toAdd} to add` : inReview > 0 ? `${inReview} being checked` : 'All verified';
 
   return (
-    <TabScreen title="Account">
+    <TabScreen title="Account" right={<ThemeToggle />}>
       <View style={{ paddingHorizontal: layout.gutter, paddingTop: spacing.sm }}>
         <Panel>
           <Row gap="md">

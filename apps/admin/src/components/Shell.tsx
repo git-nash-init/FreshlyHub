@@ -1,7 +1,7 @@
 'use client';
 
-import { useAdminStaff, useAdminStore, useAppStore } from '@freshlyhub/core';
-import { Avatar, IconButton, Logo, Skeleton, cn, useHydrated } from '@freshlyhub/ui-web';
+import { useAdminStaff, useAdminStore } from '@freshlyhub/core';
+import { Avatar, IconButton, Logo, Skeleton, ThemeToggle, cn, useHydrated } from '@freshlyhub/ui-web';
 import * as Icons from '@phosphor-icons/react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -103,8 +103,6 @@ export function Shell({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const staff = useAdminStaff();
   const signOut = useAdminStore((s) => s.signOut);
-  const theme = useAppStore((s) => s.theme);
-  const setTheme = useAppStore((s) => s.setTheme);
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -135,7 +133,6 @@ export function Shell({ children }: { children: ReactNode }) {
     );
   }
 
-  const dark = theme === 'dark';
   const leave = () => {
     signOut();
     router.replace('/login');
@@ -164,9 +161,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <Logo size={24} suffix="Admin" />
           </Link>
           <div className="flex-1" />
-          <IconButton label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(dark ? 'light' : 'dark')}>
-            {dark ? <Icons.Sun className="size-5" /> : <Icons.Moon className="size-5" />}
-          </IconButton>
+          <ThemeToggle />
           <div className="flex items-center gap-1.5 border-l border-hairline pl-2 lg:gap-2.5 lg:pl-3">
             <Avatar name={staff.name} size={32} />
             <div className="hidden leading-tight sm:block">

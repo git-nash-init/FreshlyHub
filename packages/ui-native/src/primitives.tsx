@@ -1,4 +1,5 @@
 import { MARK_PATH, MARK_VIEWBOX } from '@freshlyhub/assets';
+import { useAppStore } from '@freshlyhub/core';
 import { brand, type ThemeColors, type TypographyKey } from '@freshlyhub/tokens';
 import * as Haptics from 'expo-haptics';
 import { type ReactNode } from 'react';
@@ -228,6 +229,13 @@ export function IconButton({ icon, label, onPress, variant = 'plain', size = 40,
       ) : null}
     </Tap>
   );
+}
+
+/** One-tap switch between the light and dark theme. The choice is saved on this phone; Settings can hand it back to the phone's own setting. */
+export function ThemeToggle({ variant = 'soft', size }: Pick<IconButtonProps, 'variant' | 'size'>) {
+  const { isDark } = useTheme();
+  const setTheme = useAppStore((s) => s.setTheme);
+  return <IconButton icon={isDark ? 'Sun' : 'Moon'} label={isDark ? 'Switch to light theme' : 'Switch to dark theme'} variant={variant} size={size} onPress={() => setTheme(isDark ? 'light' : 'dark')} />;
 }
 
 // ---------- Small pieces ----------

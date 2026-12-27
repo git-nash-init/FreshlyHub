@@ -1,4 +1,4 @@
-import { StoreHydration, ToastProvider } from '@freshlyhub/ui-web';
+import { StoreHydration, THEME_SCRIPT, ToastProvider } from '@freshlyhub/ui-web';
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import { SITE_URL } from '@/components/site/data';
@@ -26,6 +26,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${figtree.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <StoreHydration>
           <ToastProvider>{children}</ToastProvider>

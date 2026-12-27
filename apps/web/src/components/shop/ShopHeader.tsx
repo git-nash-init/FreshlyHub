@@ -3,7 +3,7 @@
 import {
   CATEGORIES, formatPhone, formatPrice, pluralize, useAuthStore, useCartBill, useDeliveryContext, type User,
 } from '@freshlyhub/core';
-import { Avatar, ButtonLink, Logo, Skeleton, cn, useHydrated, useToast } from '@freshlyhub/ui-web';
+import { Avatar, ButtonLink, Logo, Skeleton, ThemeToggle, cn, useHydrated, useToast } from '@freshlyhub/ui-web';
 import {
   CaretDown, CaretRight, Heart, Lightning, MapPin, Receipt, ShoppingCart, SignOut, UserCircle, Wallet, type Icon,
 } from '@phosphor-icons/react';
@@ -35,6 +35,7 @@ export function ShopHeader() {
               <SearchBox id="shop-search" />
             </Suspense>
           </div>
+          <ThemeToggle className="-mx-1.5 md:-mx-2" />
           <AccountMenu />
           <CartButton />
         </div>

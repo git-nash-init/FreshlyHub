@@ -106,6 +106,11 @@ async function main() {
     await png(tile({ ...colours, rounded: true }), join(images, 'favicon.png'), 96);
   }
 
+  // Google Play listing icons: 512 px, a full square with no transparency. Play rounds the corners itself.
+  for (const [name, file] of [['customer', 'play-icon-customer.png'], ['rider', 'play-icon-partner.png']]) {
+    await png(tile(PRODUCTS[name]), join(brand, 'store', file), 512, { opaque: PRODUCTS[name].bg });
+  }
+
   // The admin Android app is a plain Android project, so its launcher icons are written straight into its res folder.
   const adminRes = out('apps', 'admin-android', 'app', 'src', 'main', 'res');
   for (const [density, size] of [['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]]) {

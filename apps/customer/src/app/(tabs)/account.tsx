@@ -3,7 +3,7 @@ import {
   useWishlistStore,
 } from '@freshlyhub/core';
 import {
-  Avatar, Button, Card, ConfirmSheet, Icon, IconButton, ListRow, LogoMark, Row, Screen, Tap, Text, layout, radius, spacing, useTheme, useToast,
+  Avatar, Button, Card, ConfirmSheet, Icon, IconButton, ListRow, LogoMark, Row, Screen, Tap, Text, ThemeToggle, layout, radius, spacing, useTheme, useToast,
   type IconName,
 } from '@freshlyhub/ui-native';
 import { useRouter } from 'expo-router';
@@ -64,7 +64,7 @@ export default function AccountScreen() {
 
   if (!user) {
     return (
-      <Screen noBack title={t('account.title')} inTabs>
+      <Screen noBack title={t('account.title')} right={<ThemeToggle variant="plain" size={44} />} inTabs>
         <View style={{ paddingHorizontal: layout.gutter, paddingTop: spacing.sm }}>
           <Card padding={spacing.lg}>
             <View style={{ gap: spacing.md }}>
@@ -97,7 +97,14 @@ export default function AccountScreen() {
 
   const name = user.name || 'Add your name';
   return (
-    <Screen noBack title={t('account.title')} inTabs right={<IconButton icon="Gear" label="Settings" onPress={() => router.push('/settings')} size={44} />}>
+    <Screen noBack title={t('account.title')} inTabs
+      right={
+        <Row gap="xxs">
+          <ThemeToggle variant="plain" size={44} />
+          <IconButton icon="Gear" label="Settings" onPress={() => router.push('/settings')} size={44} />
+        </Row>
+      }
+    >
       <Tap onPress={() => router.push('/account/profile')} label={`${name}, ${formatPhone(user.phone)}. Edit profile`} hitSlop={0} style={{ paddingHorizontal: layout.gutter, paddingVertical: spacing.sm }}>
         <Row gap="md">
           <Avatar name={user.name || 'You'} color={user.avatarColor} size={56} />
