@@ -176,6 +176,20 @@ npm run build --workspace=@freshlyhub/web
 npm run build --workspace=@freshlyhub/admin
 ```
 
+### Landing page journey and site motion
+
+The home page opens with a 3D journey that follows one order as you scroll: product photos in the market,
+four aisles, the order packed into a bag, a scooter riding it across the city, and the door.
+
+- `apps/web/src/components/landing/scene.ts` draws it with three.js. It is loaded only when the journey runs.
+- `apps/web/src/components/landing/Journey.tsx` ties it to the scroll position with GSAP ScrollTrigger and
+  holds the captions. `chapters.ts` has the timings, as shares of the scroll.
+- `apps/web/src/components/site/SiteMotion.tsx` gives every marketing page its scroll-in motion. Add
+  `data-reveal` to a block to include it, or `data-no-motion` to leave a block out.
+
+Readers who ask for reduced motion, and browsers without WebGL, get the plain version of the page instead:
+`HomeIntro` in `apps/web/src/app/(site)/page.tsx`.
+
 ## Checks
 
 ```

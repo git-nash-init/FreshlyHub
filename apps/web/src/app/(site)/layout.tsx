@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { SITE_URL } from '@/components/site/data';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
+import { SiteMotion } from '@/components/site/SiteMotion';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,6 +29,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <SiteMotion />
     </>
   );
 }

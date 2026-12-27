@@ -1,10 +1,12 @@
+import { webImagePath } from '@freshlyhub/assets';
 import { ButtonLink, EtaPill, Photo, ProductCard } from '@freshlyhub/ui-web';
 import { Carrot, Fish, Leaf, Storefront } from '@phosphor-icons/react/dist/ssr';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AreaChecker } from '@/components/site/AreaChecker';
 import { CategoryIcon } from '@/components/site/CategoryIcon';
-import { CATEGORIES, COUPONS, DEFAULT_SETTINGS, FAQS, SERVICE_AREAS, STORES, formatPrice, getProduct, getStore } from '@/components/site/data';
+import { Journey, type JourneyAisle } from '@/components/landing/Journey';
+import { CATEGORIES, COUPONS, DEFAULT_SETTINGS, FAQS, PRODUCTS, SERVICE_AREAS, STORES, formatPrice, getProduct, getStore } from '@/components/site/data';
 import { FaqItem } from '@/components/site/FaqItem';
 import { OrderPreview } from '@/components/site/OrderPreview';
 import { QrPlaceholder } from '@/components/site/QrPlaceholder';
@@ -27,10 +29,24 @@ const LOCAL_PRODUCTS = ['as-til-pitha', 'as-bhut-jolokia', 'as-bamboo-shoot', 'a
 const TEASER_FAQS = ['f1', 'f3', 'f6', 'f8'].map((id) => FAQS.find((f) => f.id === id)).filter((f) => f !== undefined);
 const FIRST_ORDER = COUPONS.find((c) => c.firstOrderOnly);
 
-export default function HomePage() {
-  const s = DEFAULT_SETTINGS;
-  const [featureA, featureB, ...restCategories] = CATEGORIES;
+/** Photos for the 3D journey at the top of the page: only products that have a photo. */
+const photo = (id: string) => webImagePath(getProduct(id)?.image ?? id);
+const photos = (ids: string[]) => ids.map(photo).filter((src) => src !== undefined);
+const HERO_IMAGES = photos(['fv-tomato', 'fish-rohu', 'fv-kaji-nemu', 'dairy-milk', 'as-til-pitha', 'fv-banana', 'tea-ctc', 'egg-brown', 'fv-carrot', 'bakery-buns', 'fv-orange', 'as-bhut-jolokia', 'fv-papaya', 'dairy-paneer']).slice(0, 12);
+const ORDER_IMAGES = photos(ORDER_PRODUCTS);
+const AISLES: JourneyAisle[] = ['fruits-vegetables', 'fish-seafood', 'dairy-bakery', 'assam-specials']
+  .map((id) => CATEGORIES.find((c) => c.id === id))
+  .filter((c) => c !== undefined)
+  .map((category) => {
+    const products = PRODUCTS.filter((p) => p.categoryId === category.id);
+    return { id: category.id, name: category.name, blurb: category.blurb, count: products.length, images: photos(products.map((p) => p.id)).slice(0, 8) };
+  });
+const FASTEST_AREA = SERVICE_AREAS.reduce((best, area) => (area.etaMin < best.etaMin ? area : best));
+const RIDE = { store: getStore(FASTEST_AREA.storeId)?.name ?? 'the nearest hub', area: FASTEST_AREA.area, minutes: FASTEST_AREA.etaMin };
 
+/** The top of the page without the 3D journey: for reduced motion, and for browsers without WebGL. */
+function HomeIntro() {
+  const [featureA, featureB, ...restCategories] = CATEGORIES;
   return (
     <>
       {/* Hero: the promise, and the control that tests it */}
@@ -96,6 +112,25 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+    </>
+  );
+}
+
+export default function HomePage() {
+  const s = DEFAULT_SETTINGS;
+
+  return (
+    <>
+      <Journey
+        heroImages={HERO_IMAGES}
+        aisles={AISLES}
+        orderImages={ORDER_IMAGES}
+        fastest={FASTEST}
+        slowest={SLOWEST}
+        areaCount={SERVICE_AREAS.length}
+        ride={RIDE}
+        fallback={<HomeIntro />}
+      />
 
       {/* A real order */}
       <section aria-labelledby="order-title" className="border-y border-hairline bg-surface-soft">
@@ -108,7 +143,7 @@ export default function HomePage() {
               These cards are the real thing. Add a few items and watch the bill: the prices you see, a {formatPrice(s.handlingFee)} handling fee, and delivery that turns free at {formatPrice(s.freeDeliveryAbove)}.
             </p>
           </div>
-          <div className="mt-8 lg:mt-10">
+          <div data-reveal className="mt-8 lg:mt-10">
             <OrderPreview productIds={ORDER_PRODUCTS} />
           </div>
         </div>
@@ -189,7 +224,7 @@ export default function HomePage() {
       </section>
 
       {/* Coverage */}
-      <section aria-labelledby="coverage-title" className="border-t border-hairline">
+      <section id="coverage" aria-labelledby="coverage-title" className="scroll-mt-20 border-t border-hairline">
         <div className={cx(CONTAINER, SECTION, 'grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16')}>
           <div>
             <h2 id="coverage-title" className={H2}>
@@ -244,7 +279,7 @@ export default function HomePage() {
 
       {/* Riders */}
       <section aria-labelledby="riders-title" className={cx(CONTAINER, 'pt-14 lg:pt-24')}>
-        <div className="grid items-end gap-6 rounded-lg bg-ink px-6 py-10 text-canvas sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:rounded-xl lg:px-14 lg:py-16">
+        <div data-reveal className="grid items-end gap-6 rounded-lg bg-ink px-6 py-10 text-canvas sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:rounded-xl lg:px-14 lg:py-16">
           <div>
             <h2 id="riders-title" className={H2}>
               Have a two-wheeler and a few free hours?
