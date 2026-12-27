@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
+import { WithRouteId } from '@/components/RouteId';
+import { exportedIds } from '@/lib/export';
 import { TicketDetailView } from '@/components/ops/TicketDetailView';
 
 export const metadata: Metadata = { title: 'Support ticket' };
 
+export const generateStaticParams = exportedIds;
+
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <TicketDetailView key={id} id={id} />;
+  return (
+    <WithRouteId key={id} id={id}>
+      <TicketDetailView id={id} />
+    </WithRouteId>
+  );
 }

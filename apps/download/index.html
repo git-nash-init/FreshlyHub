@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>FreshlyHub 2.0 demo apps for Android</title>
+    <link rel="icon" href="icons/customer.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --canvas: #ffffff;
+        --ink: #1f2421;
+        --body: #4a524d;
+        --line: #e3e6e3;
+        --leaf: #0c8346;
+        --leaf-ink: #ffffff;
+        --note: #fff6dc;
+        --note-ink: #5c4500;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --canvas: #101311;
+          --ink: #f2f4f2;
+          --body: #b4bcb6;
+          --line: #2a302c;
+          --leaf: #34c27a;
+          --leaf-ink: #0b1a11;
+          --note: #2a2410;
+          --note-ink: #f1dc9a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font: 400 16px/1.5 Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 1.3;
+        font-weight: 600;
+        margin: 40px 0 12px;
+      }
+      p {
+        margin: 0;
+        color: var(--body);
+      }
+      .lead {
+        font-size: 17px;
+        max-width: 34em;
+      }
+      .apps {
+        list-style: none;
+        margin: 28px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .app {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 14px 16px;
+        align-items: center;
+      }
+      .app img {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: block;
+        border: 1px solid var(--line);
+      }
+      .app h3 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.3;
+        font-weight: 600;
+      }
+      .app p {
+        font-size: 15px;
+      }
+      .get {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 52px;
+        padding: 0 20px;
+        border-radius: 14px;
+        background: var(--leaf);
+        color: var(--leaf-ink);
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+      }
+      .get:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .size {
+        font-weight: 500;
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
+      }
+      ol {
+        margin: 0;
+        padding-left: 22px;
+        color: var(--body);
+        display: grid;
+        gap: 8px;
+      }
+      ol b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .note {
+        margin-top: 28px;
+        background: var(--note);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+      .note p {
+        color: var(--note-ink);
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--body);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>FreshlyHub 2.0 demo apps</h1>
+      <p class="lead">Three Android apps to try on your phone. They open straight into a sample account, with no sign-in, and everything in them is made-up demo data.</p>
+
+      <ul class="apps">
+        <li class="app">
+          <img src="icons/customer.png" alt="" width="64" height="64" />
+          <div>
+            <h3>FreshlyHub</h3>
+            <p>The customer app: browse, add to cart, place an order and track the delivery.</p>
+          </div>
+          <a class="get" href="FreshlyHub-customer-2.0.0.apk" download>Download the customer app <span class="size">{{customerSize}}</span></a>
+        </li>
+        <li class="app">
+          <img src="icons/partner.png" alt="" width="64" height="64" />
+          <div>
+            <h3>FreshlyHub Partner</h3>
+            <p>The delivery partner app: go online, accept an order, pick it up and deliver it.</p>
+          </div>
+          <a class="get" href="FreshlyHub-partner-2.0.0.apk" download>Download the partner app <span class="size">{{partnerSize}}</span></a>
+        </li>
+        <li class="app">
+          <img src="icons/admin.png" alt="" width="64" height="64" />
+          <div>
+            <h3>FreshlyHub Admin</h3>
+            <p>The admin panel: orders, products, stores, delivery partners, support and settings.</p>
+          </div>
+          <a class="get" href="FreshlyHub-admin-2.0.0.apk" download>Download the admin app <span class="size">{{adminSize}}</span></a>
+        </li>
+      </ul>
+
+      <h2>How to install</h2>
+      <ol>
+        <li>Open this page on your Android phone and tap a download button.</li>
+        <li>Open the downloaded file. If Android asks, <b>allow your browser to install apps</b>, then go back and tap Install.</li>
+        <li>If Play Protect shows a warning, choose <b>Install anyway</b>. It appears because these test builds are not from the Play Store.</li>
+        <li>Repeat for the other apps. Each one has its own icon and name on your home screen.</li>
+      </ol>
+
+      <div class="note">
+        <p>These are test builds. The three apps do not talk to each other yet: each runs on its own copy of the demo data. Payments, codes and uploads are simulated.</p>
+      </div>
+
+      <footer>Version 2.0.0 for Android 7 and later. If an older FreshlyHub test build is on your phone, uninstall it first so the new one starts fresh.</footer>
+    </main>
+  </body>
+</html>

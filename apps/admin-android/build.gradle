@@ -1,0 +1,18 @@
+// A small Android app that carries the admin panel as a static site and shows it in a WebView.
+// It has no library dependencies. The Android Gradle plugin version matches the Expo apps, so one Gradle cache serves all three.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.2.1'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}

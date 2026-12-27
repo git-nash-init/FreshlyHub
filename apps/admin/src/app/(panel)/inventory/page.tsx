@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
-import { InventoryView } from './InventoryView';
+import { Suspense } from 'react';
+import { InventoryFromQuery } from './FromQuery';
 
 export const metadata: Metadata = { title: 'Inventory' };
 
-export default async function InventoryPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { store } = await searchParams;
-  const initialStore = Array.isArray(store) ? store[0] : store;
-  return <InventoryView key={initialStore ?? ''} initialStore={initialStore} />;
+// The filters in the address are read in the browser, so this page can also be exported as a static file.
+export default function InventoryPage() {
+  return (
+    <Suspense fallback={null}>
+      <InventoryFromQuery />
+    </Suspense>
+  );
 }

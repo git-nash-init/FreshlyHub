@@ -47,6 +47,10 @@ const COVERS = [
   { icon: Headset, title: 'Customers', body: 'Answer tickets, resolve refunds and manage wallets.' },
 ];
 
+/** Set NEXT_PUBLIC_DEMO_SIGN_IN=on to open straight into the sample account. The Android build does. */
+const DEMO_SIGN_IN = process.env.NEXT_PUBLIC_DEMO_SIGN_IN === 'on';
+const DEMO_ENTERED = 'fh-admin-demo-entered';
+
 export function LoginForm() {
   const hydrated = useHydrated();
   const staff = useAdminStaff();
@@ -61,6 +65,13 @@ export function LoginForm() {
   useEffect(() => {
     if (hydrated && staff) router.replace('/');
   }, [hydrated, staff, router]);
+
+  // The packaged demo app signs in to the sample account the first time it opens. After a sign-out it stays signed out.
+  useEffect(() => {
+    if (!DEMO_SIGN_IN || !hydrated || staff || window.localStorage.getItem(DEMO_ENTERED)) return;
+    window.localStorage.setItem(DEMO_ENTERED, '1');
+    signIn(ADMIN_DEMO_LOGIN.email, ADMIN_DEMO_LOGIN.password);
+  }, [hydrated, staff, signIn]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

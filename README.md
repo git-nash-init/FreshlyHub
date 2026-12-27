@@ -63,6 +63,8 @@ npm run web --workspace=@freshlyhub/rider -- --port 8082
 | Delivery partner app | Any other number | Starts registration and KYC |
 | Admin panel | "Use demo login" on the sign-in page | Owner access |
 
+The Android apps skip all of this on first launch: they open straight into the demo account. That happens once, on a new install; after signing out, the sign-in screens are back. To get the real first-run screens in a build, put `EXPO_PUBLIC_DEMO_SIGN_IN=off` in the app's `.env` (customer and partner apps). The admin Android app signs in the same way because its packaged copy is built with `NEXT_PUBLIC_DEMO_SIGN_IN=on`.
+
 Settings in the customer app and web app have a "Demo tools" group that switches the mock network between online, slow, offline and server error, so loading and error states can be seen.
 
 ## Build
@@ -105,6 +107,45 @@ Gradle only notices changes inside the app's own folder. After a change that tou
 Copies of the APKs built on this machine are kept in `builds/` (`FreshlyHub-customer-2.0.0.apk` and `FreshlyHub-partner-2.0.0.apk`). The folder is ignored by git.
 
 On a machine with a small system drive, set `GRADLE_USER_HOME` to a folder on another drive before building. The Gradle cache and the build output take several gigabytes.
+
+### Google map and directions in the partner app
+
+Directions need no setup. When a partner heads to the store or the customer, the app opens Google Maps in turn-by-turn navigation, from the phone's live location to the map pin of the destination. Account has a switch to turn the automatic start off.
+
+The map inside the delivery screens is a drawn illustration until the build has a Google Maps key. With a key, Android shows a real Google map with the partner's live position, the destination pin and the straight-line distance. To add one:
+
+1. In the Google Cloud console, create a project with billing turned on, enable **Maps SDK for Android**, and create an API key.
+2. Restrict the key to Android apps: package `com.freshlyhub.rider`, with the SHA-1 of the certificate that signs the APK. For the debug-signed APKs built here, read it with `keytool -list -v -keystore apps/rider/android/app/debug.keystore -alias androiddebugkey -storepass android`.
+3. Copy `apps/rider/.env.example` to `apps/rider/.env` and put the key after `EXPO_PUBLIC_GOOGLE_MAPS_KEY=`. Git ignores `.env`.
+4. In `apps/rider`, run `npx expo prebuild --platform android`, then build the APK as above. Prebuild writes the key into the Android project and regenerates the `android` folder, so on Windows add the two `build.gradle` lines again.
+
+The key is stored inside the APK, which is normal for a Maps key; the restriction in step 2 is what stops others from using it. Road-by-road routes drawn inside the app would need Google's Routes API called from a backend, which this front-end build does not have. iOS uses Apple Maps for the in-app map and needs no key; that path is untested.
+
+### Admin panel as an Android app
+
+`apps/admin-android` is a small plain Android project (no React Native). It carries the admin panel as a static site and shows it in a WebView, so it works with no connection and keeps its demo data between launches.
+
+```powershell
+npm run android:assets -w @freshlyhub/admin
+```
+
+That builds the panel as a static export and copies it into the Android project. Then, in `apps/admin-android`:
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+The APK is written to `app/build/outputs/apk/release/app-release.apk`. Record pages such as `/orders/order-1043` are exported once under the placeholder id `_`; the app serves that copy for every record and the page reads the real id from the address (`apps/admin/src/components/RouteId.tsx`).
+
+### Download page for the APKs
+
+`apps/download` is a one-page site with a download button for each of the three APKs.
+
+```powershell
+node scripts/build-download-site.mjs D:\fh-build\site
+```
+
+That copies the page, the app icons and the three APKs from `builds/` into one folder, which any static host can serve. The page is marked not to be indexed by search engines, but anyone who has the link can download the apps.
 
 ### iOS
 

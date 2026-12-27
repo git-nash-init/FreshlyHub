@@ -1,0 +1,4 @@
+.gradle/
+local.properties
+# The admin panel's static copy, written by `npm run android:assets -w @freshlyhub/admin`.
+app/src/main/assets/web/

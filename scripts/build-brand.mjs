@@ -77,6 +77,15 @@ async function main() {
     await png(tile({ ...app, radius: 230 }), join(images, 'favicon.png'), 96);
   }
 
+  // The admin Android app is a plain Android project, so its launcher icons are written straight into its res folder.
+  const adminIcon = { bg: COLORS.white, leaf: COLORS.ink, dot: COLORS.leaf };
+  const adminRes = out('apps', 'admin-android', 'app', 'src', 'main', 'res');
+  for (const [density, size] of [['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]]) {
+    await png(tile({ ...adminIcon, radius: 230 }), join(adminRes, `mipmap-${density}`, 'ic_launcher.png'), size);
+  }
+  await png(tile({ leaf: adminIcon.leaf, dot: adminIcon.dot, scale: 0.44 }), join(adminRes, 'drawable-xxxhdpi', 'ic_launcher_foreground.png'), 432);
+  await png(tile({ leaf: COLORS.white, dot: COLORS.white, scale: 0.44 }), join(adminRes, 'drawable-xxxhdpi', 'ic_launcher_monochrome.png'), 432);
+
   // Next.js picks these up as the favicon and Apple touch icon.
   writeFileSync(out('apps', 'web', 'src', 'app', 'icon.svg'), tile({ bg: COLORS.leaf, leaf: COLORS.white, dot: COLORS.turmeric, radius: 230 }));
   writeFileSync(out('apps', 'admin', 'src', 'app', 'icon.svg'), tile({ bg: COLORS.ink, leaf: COLORS.white, dot: COLORS.turmeric, radius: 230 }));

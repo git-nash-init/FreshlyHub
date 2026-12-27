@@ -1,0 +1,32 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.freshlyhub.admin'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'com.freshlyhub.admin'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '2.0.0'
+    }
+
+    buildTypes {
+        release {
+            // Signed with the debug key, like the other demo APKs. Use a real keystore before publishing.
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+
+    androidResources {
+        // The packager normally skips folders that start with an underscore, which is where Next.js keeps its files.
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
