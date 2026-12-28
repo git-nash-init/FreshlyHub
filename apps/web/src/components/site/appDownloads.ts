@@ -8,6 +8,6 @@ const BASE = (process.env.NEXT_PUBLIC_APP_DOWNLOAD_BASE ?? 'https://freshlyhub-d
 export const APP_DOWNLOADS = {
   /** The page that lists every app with its logo. The QR code opens this on a phone. */
   page: `${BASE}/`,
-  customer: { href: `${BASE}/latest/customer.apk`, name: 'FreshlyHub', size: 'about 72 MB' },
-  partner: { href: `${BASE}/latest/partner.apk`, name: 'FreshlyHub Partner', size: 'about 74 MB' },
+  customer: { href: `${BASE}/latest/customer.apk`, name: 'FreshlyHub', size: 'about 44 MB' },
+  partner: { href: `${BASE}/latest/partner.apk`, name: 'FreshlyHub Partner', size: 'about 45 MB' },
 } as const;

@@ -77,12 +77,20 @@ Needs the Android SDK and JDK 17 or newer. The first build downloads the Android
 cd apps/customer
 npx expo prebuild --platform android
 cd android
-.\gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+.\gradlew.bat assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64 "-Pexpo.useLegacyPackaging=true"
 ```
 
-The same steps work in `apps/rider`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. `arm64-v8a` covers current phones and `x86_64` covers the desktop emulator.
+The same steps work in `apps/rider`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. `arm64-v8a` covers current phones, `armeabi-v7a` covers budget and older phones that run 32-bit Android, and `x86_64` covers the desktop emulator. `expo.useLegacyPackaging=true` stores the native libraries compressed, which roughly halves the download.
 
-These release APKs are signed with the Android debug key, which is fine for installing on test phones. A Play Store upload needs your own upload key, or an EAS build (`eas build -p android`).
+Gradle signs that APK with the public React Native debug key, which some phones refuse. Sign it with the FreshlyHub release key before sharing it:
+
+```powershell
+node scripts/sign-apk.mjs apps\customer\android\app\build\outputs\apk\release\app-release.apk builds\FreshlyHub-customer-2.0.0.apk
+```
+
+The script signs with all three Android signature schemes and checks the result. The key lives outside the repository, in `D:\fh-build\keys` (`freshlyhub-release.jks` and its password file); set `FH_KEYSTORE` and `FH_KEYSTORE_PASS_FILE` to use another location. Keep a backup of both files: an installed app only accepts updates signed with the same key. A phone that still has a copy signed with the old debug key must uninstall it first.
+
+Before each published build, raise `android.versionCode` in the app's `app.json`; Android refuses to install a lower number over a higher one. A Play Store upload can use this key as its upload key, or an EAS build (`eas build -p android`).
 
 On Windows, keep the repository in a short folder such as `D:\fh`. In a long path the native build stops with "Filename longer than 260 characters". If the repository has to stay where it is, make two changes to the generated `android/app/build.gradle`. Inside the `android { }` block, point the native build at any short folder:
 
@@ -101,7 +109,7 @@ externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=240" } }
 Gradle only notices changes inside the app's own folder. After a change that touches only `packages/`, a rebuild reports success but reuses the old app code. Force the code bundle to refresh:
 
 ```powershell
-.\gradlew.bat :app:createBundleReleaseJsAndAssets --rerun assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+.\gradlew.bat :app:createBundleReleaseJsAndAssets --rerun assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64 "-Pexpo.useLegacyPackaging=true"
 ```
 
 Copies of the APKs built on this machine are kept in `builds/` (`FreshlyHub-customer-2.0.0.apk` and `FreshlyHub-partner-2.0.0.apk`). The folder is ignored by git.
@@ -115,7 +123,7 @@ Directions need no setup. When a partner heads to the store or the customer, the
 The map inside the delivery screens is a drawn illustration until the build has a Google Maps key. With a key, Android shows a real Google map with the partner's live position, the destination pin and the straight-line distance. To add one:
 
 1. In the Google Cloud console, create a project with billing turned on, enable **Maps SDK for Android**, and create an API key.
-2. Restrict the key to Android apps: package `com.freshlyhub.rider`, with the SHA-1 of the certificate that signs the APK. For the debug-signed APKs built here, read it with `keytool -list -v -keystore apps/rider/android/app/debug.keystore -alias androiddebugkey -storepass android`.
+2. Restrict the key to Android apps: package `com.freshlyhub.rider`, with the SHA-1 of the certificate that signs the APK. For the APKs signed here, read it with `keytool -list -v -keystore D:\fh-build\keys\freshlyhub-release.jks -alias freshlyhub` and enter the password from the file beside it.
 3. Copy `apps/rider/.env.example` to `apps/rider/.env` and put the key after `EXPO_PUBLIC_GOOGLE_MAPS_KEY=`. Git ignores `.env`.
 4. In `apps/rider`, run `npx expo prebuild --platform android`, then build the APK as above. Prebuild writes the key into the Android project and regenerates the `android` folder, so on Windows add the two `build.gradle` lines again.
 
